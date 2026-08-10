@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PromptFlow — Prompts. Workflow. Fertig.</title>
+<style>
+  :root {
+    --blue-900: #0a1a3c;
+    --blue-700: #1547d6;
+    --blue-600: #2563eb;
+    --blue-500: #3b82f6;
+    --blue-100: #e8f0fe;
+    --blue-50: #f5f9ff;
+    --ink: #10162b;
+    --gray: #5b6478;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  .wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #eef1f7;
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--blue-600); }
+  .nav-cta {
+    background: var(--blue-600);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37,99,235,0.3); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 96px 0 120px;
+    background: radial-gradient(circle at 15% 20%, var(--blue-50) 0%, var(--white) 55%);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; text-align: center; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blue-100);
+    color: var(--blue-700);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--blue-600);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    max-width: 820px;
+    margin: 0 auto 24px;
+  }
+  h1 .accent { color: var(--blue-600); }
+  .hero-sub {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    color: var(--gray);
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+  .hero-ctas {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .btn-primary {
+    background: var(--blue-600);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 12px 28px rgba(37,99,235,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(37,99,235,0.45); }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--ink);
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    border: 1.5px solid #e2e6ef;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .btn-secondary:hover { border-color: var(--blue-500); transform: translateY(-2px); }
+  .hero-note {
+    color: var(--gray);
+    font-size: 0.9rem;
+  }
+
+  /* abstract visual */
+  .abstract {
+    max-width: 760px;
+    margin: 72px auto 0;
+    position: relative;
+    height: 260px;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.9;
+  }
+
+  /* BENEFITS */
+  .section { padding: 100px 0; }
+  .section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 64px;
+  }
+  .kicker {
+    color: var(--blue-600);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .section-head p { color: var(--gray); font-size: 1.05rem; }
+
+  .benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .benefit-card {
+    background: var(--blue-50);
+    border: 1px solid #eaf0fd;
+    border-radius: 20px;
+    padding: 36px 28px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(37,99,235,0.12);
+  }
+  .benefit-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--blue-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: white;
+  }
+  .benefit-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .benefit-card p { color: var(--gray); font-size: 0.95rem; }
+
+  /* HOW IT WORKS */
+  .how {
+    background: var(--blue-900);
+    color: white;
+    border-radius: 32px;
+    margin: 0 24px;
+    padding: 72px 40px;
+  }
+  .how .wrap { padding: 0; max-width: 1000px; }
+  .how .section-head p { color: #a9b8de; }
+  .how .kicker { color: #7fa1ff; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .step {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    padding: 28px 24px;
+  }
+  .step-num {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #7fa1ff;
+    margin-bottom: 14px;
+  }
+  .step h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+  .step p { color: #b9c5e6; font-size: 0.9rem; }
+
+  /* PRICE / FINAL CTA */
+  .cta-band {
+    text-align: center;
+    padding: 100px 0 120px;
+  }
+  .price-tag {
+    display: inline-block;
+    background: var(--blue-100);
+    color: var(--blue-700);
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 10px 22px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  .cta-band h2 { max-width: 620px; margin: 0 auto 16px; }
+  .cta-band > .wrap > p {
+    color: var(--gray);
+    max-width: 480px;
+    margin: 0 auto 36px;
+    font-size: 1.05rem;
+  }
+
+  footer {
+    border-top: 1px solid #eef1f7;
+    padding: 40px 0;
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.85rem;
+  }
+
+  /* TOOL SECTION */
+  .tool-section {
+    background: var(--blue-50);
+    border: 1px solid #eaf0fd;
+    border-radius: 32px;
+    padding: 56px 40px;
+  }
+  .tool-section .section-head { margin-bottom: 28px; }
+
+  /* Projekt-Leiste */
+  .project-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    background: var(--white);
+    border: 1px solid #e2e6ef;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+  .project-bar .pb-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-right: 2px;
+  }
+  .project-bar input[type="text"], .project-bar select {
+    font-family: inherit;
+    font-size: 0.85rem;
+    border: 1px solid #e2e6ef;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: var(--blue-50);
+    color: var(--ink);
+  }
+  .project-bar select { max-width: 170px; }
+  .project-bar input[type="text"] { min-width: 150px; }
+  .pb-btn {
+    background: var(--white);
+    border: 1.5px solid #e2e6ef;
+    color: var(--blue-700);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pb-btn:hover { border-color: var(--blue-500); background: var(--blue-100); }
+  .pb-btn.danger { color: #b42318; }
+  .pb-btn.danger:hover { border-color: #f0b4ac; background: #fef2f1; }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--white);
+    border: 1.5px solid #e2e6ef;
+    color: var(--gray);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 12px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--blue-100);
+    color: var(--blue-700);
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+  .tab-btn:hover { border-color: var(--blue-500); }
+  .tab-btn.active {
+    background: var(--blue-600);
+    border-color: var(--blue-600);
+    color: var(--white);
+    box-shadow: 0 10px 24px rgba(37,99,235,0.3);
+  }
+  .tab-btn.active .num { background: rgba(255,255,255,0.25); color: var(--white); }
+
+  .visual-panel {
+    background: var(--white);
+    border: 1px solid #e2e6ef;
+    border-radius: 20px;
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+  .visual-panel .panel-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--blue-600);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .tool-card {
+    background: var(--white);
+    border: 1px solid #e2e6ef;
+    border-radius: 18px;
+    padding: 18px 16px;
+  }
+  .tool-card.full { grid-column: 1 / -1; }
+  .tool-card .cat-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .tool-card .cat-desc {
+    font-size: 0.78rem;
+    color: var(--gray);
+    text-align: center;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .tool-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .tool-pill {
+    background: var(--blue-100);
+    border: 1px solid transparent;
+    color: var(--blue-700);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .tool-pill:hover { background: #dbe6ff; }
+  .tool-pill.active { background: var(--blue-600); color: var(--white); }
+  .tool-hint {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--blue-700);
+    text-align: center;
+    min-height: 2.2em;
+    line-height: 1.4;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--gray);
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 6px;
+  }
+  .toggle-row input { width: 18px; height: 18px; accent-color: var(--blue-600); }
+  .tool-slider-value {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .tool-slider-value span { font-size: 0.75rem; color: var(--gray); font-weight: 600; margin-left: 2px; }
+  input[type="range"].tool-range { width: 100%; accent-color: var(--blue-600); }
+  .tool-textarea {
+    width: 100%;
+    min-height: 64px;
+    resize: vertical;
+    background: var(--blue-50);
+    border: 1px solid #e2e6ef;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .custom-input {
+    width: 100%;
+    margin-top: 10px;
+    background: var(--blue-50);
+    border: 1px solid #e2e6ef;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: var(--ink);
+  }
+  .custom-input::placeholder { color: #9aa5bd; }
+  .tool-output {
+    background: var(--blue-900);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 24px 26px;
+  }
+  .tool-output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tool-output-header .label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7fa1ff;
+  }
+  .tool-output-actions { display: flex; gap: 8px; }
+  .tool-output-text { font-size: 0.95rem; line-height: 1.7; white-space: pre-wrap; color: #e8f0fe; }
+  .tool-copy-btn, .tool-save-btn {
+    background: var(--blue-600);
+    border: none;
+    color: var(--white);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tool-save-btn { background: rgba(255,255,255,0.14); }
+  .tool-copy-btn.copied, .tool-save-btn.saved { background: #16a34a; }
+  .tool-panel { display: none; }
+  .tool-panel.active { display: block; }
+
+  .saved-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .saved-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .saved-item .saved-text { font-size: 0.8rem; color: #cfe0ff; line-height: 1.5; white-space: pre-wrap; }
+  .saved-item .saved-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .saved-item button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #e8f0fe;
+    font-size: 0.72rem;
+    padding: 5px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .saved-item button:hover { background: rgba(255,255,255,0.1); }
+  .saved-empty { font-size: 0.8rem; color: #8fa3d4; text-align: center; padding: 6px 0; }
+
+  .tool-reset {
+    display: block;
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .benefits { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .how { margin: 0 16px; padding: 56px 24px; }
+    .section { padding: 72px 0; }
+    .tool-section { padding: 40px 20px; }
+    .project-bar { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Prompt<span>Flow</span></div>
+    <a href="#tool" class="nav-cta">Tool nutzen</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <svg width="100%" height="100%" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" style="position:absolute; top:-40px; left:0;">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1547d6" stop-opacity="0.05"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#2563eb" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+      <circle cx="120" cy="140" r="220" fill="url(#g1)"/>
+      <circle cx="1080" cy="260" r="260" fill="url(#g2)"/>
+      <circle cx="600" cy="600" r="180" fill="url(#g1)"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Für Content Creator, die keine Zeit verschwenden wollen</div>
+    <h1>Prompts bauen, die <span class="accent">wirklich treffen</span> — statt zehnmal neu tippen</h1>
+    <p class="hero-sub">PromptFlow generiert Bild-, Video- und Workflow-Prompts in Sekunden. Kein Rumprobieren mehr, kein Fachchinesisch — einfach Ergebnisse, die sitzen.</p>
+    <div class="hero-ctas">
+      <a href="#tool" class="btn-primary">Jetzt kostenlos loslegen →</a>
+      <a href="#how" class="btn-secondary">So funktioniert's</a>
+    </div>
+    <div class="hero-note">Keine Kreditkarte. Kein Abo-Zwang. Einfach ausprobieren.</div>
+
+    <div class="abstract">
+      <svg viewBox="0 0 760 260" width="100%" height="260">
+        <defs>
+          <linearGradient id="card1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#1547d6"/>
+          </linearGradient>
+          <linearGradient id="card2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#60a5fa"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+        <rect x="60" y="70" width="230" height="140" rx="20" fill="url(#card1)" opacity="0.95" transform="rotate(-6 175 140)"/>
+        <rect x="270" y="40" width="230" height="150" rx="20" fill="#ffffff" stroke="#e2e6ef" stroke-width="1.5"/>
+        <rect x="470" y="80" width="230" height="140" rx="20" fill="url(#card2)" opacity="0.9" transform="rotate(6 585 150)"/>
+        <g transform="translate(290,60)">
+          <rect x="0" y="0" width="190" height="12" rx="6" fill="#dbe6ff"/>
+          <rect x="0" y="26" width="140" height="12" rx="6" fill="#dbe6ff"/>
+          <rect x="0" y="60" width="190" height="80" rx="10" fill="#f0f5ff"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="benefits">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Warum PromptFlow</div>
+      <h2>Dein Workflow, aber ohne den Frust</h2>
+      <p>Drei Dinge, die sich sofort besser anfühlen, sobald du PromptFlow benutzt.</p>
+    </div>
+    <div class="benefits">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 11-14h-8l1-6z" fill="white"/></svg>
+        </div>
+        <h3>Schneller von Idee zu Ergebnis</h3>
+        <p>Kein endloses Tüfteln an Formulierungen. PromptFlow liefert direkt Prompts, die deine Bild- und Video-Tools verstehen.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="white"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="white"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="white"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="white"/></svg>
+        </div>
+        <h3>Ein Workflow für alles</h3>
+        <p>Bild-Prompt, Video-Prompt, Struktur für den ganzen Content-Prozess — alles an einem Ort, statt fünf Tools jonglieren.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="white"/></svg>
+        </div>
+        <h3>Konsistente Qualität</h3>
+        <p>Gleiche Struktur, gleicher Style, jedes Mal. Deine Ergebnisse sehen aus wie aus einem Guss — nicht wie zusammengewürfelt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="how">
+      <div class="section-head">
+        <div class="kicker">In drei Schritten</div>
+        <h2>So läuft's ab</h2>
+        <p>Keine Lernkurve, kein Setup-Marathon.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h4>Angeben, was du brauchst</h4>
+          <p>Kurz beschreiben: Bild, Video oder ganzer Workflow — PromptFlow versteht auch grobe Ideen.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h4>Prompt generieren lassen</h4>
+          <p>In Sekunden bekommst du einen fertigen, optimierten Prompt statt eines leeren Textfelds.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h4>Direkt weiterverwenden</h4>
+          <p>Rüber in dein Bild- oder Video-Tool, fertig. Anpassen geht natürlich auch jederzeit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tool">
+  <div class="wrap">
+    <div class="tool-section">
+      <div class="section-head">
+        <div class="kicker">Jetzt ausprobieren</div>
+        <h2>Vom Konzept zum fertigen Prompt</h2>
+        <p>Drei Schritte, ein Projekt. Bausteine anklicken oder selbst reinschreiben — alles bleibt gespeichert, auch nach dem Schließen.</p>
+      </div>
+
+      <div class="project-bar">
+        <span class="pb-label">Projekt</span>
+        <select id="projectSelect"></select>
+        <input type="text" id="projectNameInput" placeholder="Projektname">
+        <button class="pb-btn" id="projectNewBtn">+ Neu</button>
+        <button class="pb-btn danger" id="projectDeleteBtn">Löschen</button>
+        <button class="pb-btn" id="projectExportBtn">Exportieren</button>
+        <label class="pb-btn" for="projectImportInput" style="cursor:pointer;">Importieren</label>
+        <input type="file" id="projectImportInput" accept="application/json" style="display:none;">
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="workflow"><span class="num">1</span>Workflow</button>
+        <button class="tab-btn" data-tab="bild"><span class="num">2</span>Bild-Prompt</button>
+        <button class="tab-btn" data-tab="video"><span class="num">3</span>Video-Prompt</button>
+      </div>
+
+      <div class="tool-panel active" data-panel="workflow">
+        <div class="tool-grid" id="workflowGrid"></div>
+        <div class="tool-output">
+          <div class="tool-output-header">
+            <span class="label">Workflow-Prompt (Idee &amp; Konzept)</span>
+            <div class="tool-output-actions">
+              <button class="tool-save-btn" data-save="workflow">Speichern</button>
+              <button class="tool-copy-btn" data-copy="workflowPromptText">Kopieren</button>
+            </div>
+          </div>
+          <div class="tool-output-text" id="workflowPromptText"></div>
+          <div class="saved-list" id="workflowSavedList"></div>
+        </div>
+      </div>
+
+      <div class="tool-panel" data-panel="bild">
+        <div id="bildVisualSlot">
+          <div class="visual-panel" id="visualPanel">
+            <div class="panel-title">Motiv &amp; visueller Stil — gilt für Bild UND Video</div>
+            <div class="tool-grid" id="visualGrid"></div>
+          </div>
+        </div>
+        <div class="tool-grid" id="bildGrid"></div>
+        <div class="tool-output">
+          <div class="tool-output-header">
+            <span class="label">Bild-Prompt</span>
+            <div class="tool-output-actions">
+              <button class="tool-save-btn" data-save="bild">Speichern</button>
+              <button class="tool-copy-btn" data-copy="bildPromptText">Kopieren</button>
+            </div>
+          </div>
+          <div class="tool-output-text" id="bildPromptText"></div>
+          <div class="saved-list" id="bildSavedList"></div>
+        </div>
+      </div>
+
+      <div class="tool-panel" data-panel="video">
+        <div id="videoVisualSlot"></div>
+        <div class="tool-grid" id="videoGrid"></div>
+        <div class="tool-output">
+          <div class="tool-output-header">
+            <span class="label">Video-Prompt</span>
+            <div class="tool-output-actions">
+              <button class="tool-save-btn" data-save="video">Speichern</button>
+              <button class="tool-copy-btn" data-copy="videoPromptText">Kopieren</button>
+            </div>
+          </div>
+          <div class="tool-output-text" id="videoPromptText"></div>
+          <div class="saved-list" id="videoSavedList"></div>
+        </div>
+      </div>
+
+      <span class="tool-reset" id="toolReset">Aktuelles Projekt zurücksetzen</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="cta">
+  <div class="wrap">
+    <div class="price-tag">100% kostenlos</div>
+    <h2>Bereit, deinen Workflow schneller zu machen?</h2>
+    <p>Kein Haken, keine versteckten Kosten. Starte einfach — du wirst den Unterschied beim ersten Prompt merken.</p>
+    <a href="#tool" class="btn-primary">Jetzt kostenlos loslegen →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">PromptFlow — gebaut für Content Creator, die lieber kreativ sind als tippen.</div>
+</footer>
+
+<script>
+// ---- Text-Bausteine für die generierten Prompts (Label -> deutscher Satzfetzen) ----
+const STYLE_TEXT = {
+  "Cinematic": "im cinematischen Stil, mit gedämpften Farben und professioneller Bildsprache",
+  "Photorealistisch": "fotorealistisch, wirkt wie eine echte Aufnahme",
+  "Anime / Illustration": "im gezeichneten, illustrativen Stil statt fotorealistisch",
+  "3D-Render": "wie ein computergeneriertes 3D-Rendering mit glatten Oberflächen",
+  "Vintage-Film": "mit analogem Filmkorn und leicht verblassten, nostalgischen Farben",
+  "Minimal / Clean": "reduziert und aufgeräumt, mit wenig visuellem Rauschen"
+};
+const LIGHT_TEXT = {
+  "Natürliches Licht": "mit natürlichem Tageslicht, authentisch und unaufdringlich",
+  "Goldene Stunde": "im warmen, weichen Licht der goldenen Stunde",
+  "Blaue Stunde": "im kühlen, ruhigen Dämmerlicht der blauen Stunde",
+  "Studiolicht": "mit kontrolliertem, sauberem Studiolicht",
+  "Low-Key": "in dramatischem Low-Key-Licht mit viel Schatten",
+  "High-Key": "in hellem, schattenarmem High-Key-Licht",
+  "Neonlicht": "in urbanem Neonlicht"
+};
+const LOOK_TEXT = {
+  "Kräftige Farben": "mit kräftigen, gesättigten Farben",
+  "Gedämpfte Farben": "mit gedämpften, zurückhaltenden Farben",
+  "Hoher Kontrast": "mit starkem Hell-Dunkel-Kontrast",
+  "Schwarz-Weiß": "in Schwarz-Weiß",
+  "Warme Farbtöne": "in warmer, rötlich-orangener Farbstimmung",
+  "Kühle Farbtöne": "in kühler, bläulicher Farbstimmung"
+};
+const PERSON_TEXT = {
+  "1": "GENAU 1 PERSON — keine Duplikate",
+  "2": "GENAU 2 PERSONEN — keine Duplikate",
+  "3": "GENAU 3 PERSONEN — keine Duplikate",
+  "5+": "MINDESTENS 5 PERSONEN — keine unbenannten Statisten"
+};
+const BILD_CAMERA_TEXT = {
+  "Profi-Kino-Kamera": "aufgenommen mit einer professionellen Kino-Kamera, sehr filmisches und weiches Bild",
+  "DSLR / Foto": "aufgenommen mit einer DSLR-Kamera, klassischer Foto-Look",
+  "Handykamera": "aufgenommen mit einer Handykamera, wirkt authentisch und privat",
+  "Drohne": "aus der Vogelperspektive einer Drohne aufgenommen"
+};
+const BILD_LENS_TEXT = {
+  "Weitwinkel": "mit einem Weitwinkelobjektiv, erfasst mehr vom Bild",
+  "Normal": "mit einem Normalobjektiv, entspricht dem menschlichen Sehen",
+  "Tele": "mit einem Teleobjektiv, holt das Motiv heran",
+  "Makro": "mit einem Makroobjektiv für extreme Nahaufnahmen",
+  "Fisheye": "mit einem Fisheye-Objektiv, extrem gewölbtes Bild"
+};
+const APERTURE_TEXT = {
+  "f/1.4": "Blende f/1.4, extrem unscharfer Hintergrund",
+  "f/2.8": "Blende f/2.8, schön unscharfer Hintergrund",
+  "f/5.6": "Blende f/5.6, ausgewogene Schärfe",
+  "f/8": "Blende f/8, großer Schärfebereich",
+  "f/16": "Blende f/16, fast alles im Bild scharf"
+};
+const SHOT_TEXT = {
+  "Close-up": "als Nahaufnahme, Gesicht füllt das Bild",
+  "Medium Shot": "als halbnahe Einstellung, von der Hüfte aufwärts",
+  "Wide Shot": "als weite Einstellung, ganze Person plus Umgebung sichtbar",
+  "Extreme Wide Shot": "als extrem weite Einstellung, Person klein im Bild",
+  "Over-the-Shoulder": "als Über-die-Schulter-Einstellung"
+};
+const DETAIL_TEXT = {
+  "High Detail": "mit hohem Detailgrad und scharfen Texturen",
+  "Ultra Detailed 8K": "mit maximaler Detailtreue, ultra-detailliert in 8K",
+  "Raw / Grainy": "bewusst roh und körnig"
+};
+const VIDEO_CAMERA_TEXT = {
+  "ARRI / Kino-Kamera": "aufgenommen mit einer ARRI-/Kino-Kamera, sehr filmisches und weiches Bild",
+  "DSLR": "aufgenommen mit einer DSLR, alltäglicher Look",
+  "Handykamera": "aufgenommen mit einer Handykamera, wirkt authentisch und privat",
+  "GoPro": "aufgenommen mit einer GoPro, extremes Weitwinkel, typisch für Action-/POV-Aufnahmen",
+  "Drohne": "mit einer Drohne aus der Luft aufgenommen"
+};
+const VIDEO_LENS_TEXT = {
+  "Prime Lens": "mit einem Festbrennweiten-Objektiv, scharf mit schönem Bokeh",
+  "Zoom Lens": "mit einem Zoomobjektiv, vielseitig einsetzbar",
+  "Anamorphic": "mit einem anamorphotischen Objektiv, breites Bildformat mit ovalen Lichtreflexen",
+  "Weitwinkel": "mit einem Weitwinkelobjektiv, erfasst mehr vom Bild",
+  "Tele": "mit einem Teleobjektiv, holt das Motiv heran"
+};
+const MOVEMENT_TEXT = {
+  "Static": "die Kamera steht still, ruhig und kontrolliert",
+  "Pan": "die Kamera schwenkt langsam horizontal",
+  "Tilt": "die Kamera neigt sich langsam vertikal",
+  "Dolly-in": "die Kamera fährt langsam näher heran und erzeugt Spannung",
+  "Tracking Shot": "die Kamera folgt dem Motiv mit",
+  "Handheld": "leicht wackelige Handkamera-Bewegung, wirkt roh und dokumentarisch",
+  "Drone Shot": "fließende Luftbewegung einer Drohne"
+};
+const AUDIO_TEXT = {
+  "Nur Umgebungsgeräusche": "nur natürliche Umgebungsgeräusche, keine Musik",
+  "Dialog": "mit gesprochenem Dialog",
+  "Kein Ton": "ohne Ton"
+};
+const CONTINUITY_TEXT = "Kontinuität: Charaktere, Requisiten und Umgebung bleiben über alle Schnitte hinweg identisch, keine Veränderung der Identität.";
+
+// ---- Kategorien-Konfiguration ----
+const WORKFLOW_CATEGORIES = [
+  {
+    id: "genre", label: "Genre", icon: "🎬", type: "select",
+    desc: "Grundform des Videos.",
+    options: ["Thriller", "Drama", "Comedy", "Action", "Sci-Fi", "Horror", "Romance", "Doku", "Musikvideo", "Werbespot"],
+    hints: {
+      "Thriller": "Spannungsgeladen, unsicherer Ausgang.",
+      "Drama": "Emotional, menschliche Konflikte im Fokus.",
+      "Comedy": "Humorvoll, leicht und unterhaltsam.",
+      "Action": "Schnell, dynamisch, viel Bewegung.",
+      "Sci-Fi": "Futuristisch, spekulative Technologie/Welten.",
+      "Horror": "Beängstigend, bedrohliche Atmosphäre.",
+      "Romance": "Gefühlvoll, Beziehung im Mittelpunkt.",
+      "Doku": "Sachlich, informativ, wirkt authentisch.",
+      "Musikvideo": "Rhythmisch, bildstark, musikgetrieben.",
+      "Werbespot": "Kurz, prägnant, klar auf ein Angebot fokussiert."
+    }
+  },
+  {
+    id: "platform", label: "Zielgruppe / Plattform", icon: "📱", type: "select",
+    desc: "Wo der Content läuft — beeinflusst Format und Tempo.",
+    options: ["YouTube", "Instagram Reels", "TikTok", "Kino", "Werbung", "Kurzfilm"],
+    hints: {
+      "YouTube": "Meist Querformat, auch längere Inhalte möglich.",
+      "Instagram Reels": "Vertikal, kurze Hook in den ersten Sekunden entscheidend.",
+      "TikTok": "Sehr schnelle Hook, trendgetrieben, informeller Ton.",
+      "Kino": "Hochwertige, breite Bildsprache, kein Zeitdruck.",
+      "Werbung": "Klarer Fokus auf Botschaft/Produkt, kurze Laufzeit.",
+      "Kurzfilm": "Erzählerisch, mehr Raum für eine Geschichte."
+    }
+  },
+  {
+    id: "length", label: "Länge", icon: "⏱️", type: "select",
+    desc: "Grobe Ziellänge des fertigen Videos.",
+    options: ["15 Sek", "30 Sek", "60 Sek", "3 Min", "5+ Min"],
+    hints: {
+      "15 Sek": "Sehr kurz — eine Idee, ein Beat.",
+      "30 Sek": "Kurz — klarer Hook plus Botschaft.",
+      "60 Sek": "Standard-Reel-Länge.",
+      "3 Min": "Mehr Raum für eine kleine Erzählung.",
+      "5+ Min": "Längeres Format, mehrere Abschnitte."
+    }
+  },
+  {
+    id: "setting", label: "Setting", icon: "🗺️", type: "select",
+    desc: "Wo die Handlung spielt.",
+    options: ["Stadt", "Natur", "Innenraum", "Futuristisch", "Historisch", "Wüste", "Ozean", "Weltraum"],
+    hints: {
+      "Stadt": "Urbane Umgebung.",
+      "Natur": "Landschaft, draußen.",
+      "Innenraum": "Geschlossener Raum.",
+      "Futuristisch": "Zukünftige, spekulative Welt.",
+      "Historisch": "Vergangene Epoche.",
+      "Wüste": "Trocken, weite Fläche.",
+      "Ozean": "Wasser, Meer.",
+      "Weltraum": "Außerhalb der Erde."
+    }
+  },
+  {
+    id: "mood", label: "Stimmung", icon: "🎭", type: "select",
+    desc: "Emotionale Grundstimmung des Videos.",
+    options: ["Spannend", "Inspirierend", "Melancholisch", "Episch", "Humorvoll", "Mysteriös", "Romantisch", "Dunkel"],
+    hints: {
+      "Spannend": "Nervenaufreibend.",
+      "Inspirierend": "Motivierend, aufbauend.",
+      "Melancholisch": "Nachdenklich, wehmütig.",
+      "Episch": "Groß, bedeutsam.",
+      "Humorvoll": "Leicht, witzig.",
+      "Mysteriös": "Rätselhaft, geheimnisvoll.",
+      "Romantisch": "Gefühlvoll, zärtlich.",
+      "Dunkel": "Düster, bedrohlich."
+    }
+  },
+  {
+    id: "message", label: "Kernbotschaft", icon: "💬", type: "text",
+    placeholder: "Was soll das Video vermitteln?",
+    desc: "Die eine Sache, die beim Zuschauer hängen bleiben soll.",
+    full: true
+  },
+  {
+    id: "characters", label: "Charaktere", icon: "👤", type: "text",
+    placeholder: "z.B. ein älterer Mann, eine junge Frau...",
+    desc: "Wer kommt vor? Wird in Bild- und Video-Prompt berücksichtigt.",
+    full: true
+  }
+];
+
+const VISUAL_CATEGORIES = [
+  {
+    id: "scene", label: "Motiv / Szene", icon: "✏️", type: "text",
+    placeholder: "z.B. Behind-the-Scenes beim Kaffeerösten in einer kleinen Rösterei",
+    desc: "Wird in Bild- UND Video-Prompt verwendet, damit beides zusammenpasst.",
+    full: true
+  },
+  {
+    id: "style", label: "Stil", icon: "🎨", type: "select",
+    desc: "Grundlegender visueller Stil.",
+    options: ["Cinematic", "Photorealistisch", "Anime / Illustration", "3D-Render", "Vintage-Film", "Minimal / Clean"],
+    hints: {
+      "Cinematic": "Filmischer Look mit gedämpften Farben und professioneller Bildsprache.",
+      "Photorealistisch": "Wirkt wie ein echtes Foto/Video — keine stilisierten Effekte.",
+      "Anime / Illustration": "Gezeichneter, illustrativer Look statt fotorealistisch.",
+      "3D-Render": "Wirkt wie computergeneriertes 3D — glatte Oberflächen.",
+      "Vintage-Film": "Analoges Filmkorn, leicht verblasste, nostalgische Farben.",
+      "Minimal / Clean": "Reduziert, aufgeräumt, wenig visuelles Rauschen."
+    }
+  },
+  {
+    id: "lighting", label: "Beleuchtung", icon: "💡", type: "select",
+    desc: "Setzt die Stimmung des Bildes.",
+    options: ["Natürliches Licht", "Goldene Stunde", "Blaue Stunde", "Studiolicht", "Low-Key", "High-Key", "Neonlicht"],
+    hints: {
+      "Natürliches Licht": "Vorhandenes Tageslicht — authentisch und unaufdringlich.",
+      "Goldene Stunde": "Warmes, weiches Licht kurz nach Sonnenaufgang/vor Sonnenuntergang.",
+      "Blaue Stunde": "Kühles Dämmerlicht — ruhig und mysteriös.",
+      "Studiolicht": "Kontrolliertes Kunstlicht — sauber und professionell.",
+      "Low-Key": "Viel Schatten, wenig Licht — dramatisch.",
+      "High-Key": "Hell, wenig Schatten — freundlich und luftig.",
+      "Neonlicht": "Bunte künstliche Lichtquellen — urban, futuristisch."
+    }
+  },
+  {
+    id: "look", label: "Look / Farbgebung", icon: "🎞️", type: "select",
+    desc: "Farbkorrektur, der letzte Schliff.",
+    options: ["Kräftige Farben", "Gedämpfte Farben", "Hoher Kontrast", "Schwarz-Weiß", "Warme Farbtöne", "Kühle Farbtöne"],
+    hints: {
+      "Kräftige Farben": "Kräftige, gesättigte Farben.",
+      "Gedämpfte Farben": "Gedämpfte, zurückhaltende Farben.",
+      "Hoher Kontrast": "Starker Hell-Dunkel-Unterschied.",
+      "Schwarz-Weiß": "Keine Farbe — betont Form und Emotion.",
+      "Warme Farbtöne": "Rötlich-orange Farbstimmung.",
+      "Kühle Farbtöne": "Bläulich-kühle Farbstimmung."
+    }
+  }
+];
+
+const BILD_CATEGORIES = [
+  {
+    id: "camera", label: "Kamera", icon: "📷", type: "select",
+    desc: "Grundcharakter des Bildes.",
+    options: ["Profi-Kino-Kamera", "DSLR / Foto", "Handykamera", "Drohne"],
+    hints: {
+      "Profi-Kino-Kamera": "Sehr filmisches, weiches Bild mit natürlichen Farben.",
+      "DSLR / Foto": "Klassischer, alltäglicher Foto-Look.",
+      "Handykamera": "Scharf, hell, wirkt privat und authentisch.",
+      "Drohne": "Luftaufnahme von oben oder schräg."
+    }
+  },
+  {
+    id: "lens", label: "Objektiv", icon: "🔘", type: "select",
+    desc: "Beeinflusst Schärfe, Verzerrung und Bokeh.",
+    options: ["Weitwinkel", "Normal", "Tele", "Makro", "Fisheye"],
+    hints: {
+      "Weitwinkel": "Erfasst mehr vom Bild, übertreibt Tiefe.",
+      "Normal": "Entspricht ungefähr dem menschlichen Sehen.",
+      "Tele": "Holt entfernte Motive heran, komprimiert Distanz.",
+      "Makro": "Für extreme Nahaufnahmen kleiner Details.",
+      "Fisheye": "Extrem gewölbtes, verzerrtes Bild."
+    }
+  },
+  {
+    id: "focalLength", label: "Brennweite", icon: "🎯", type: "range", unit: "mm", min: 14, max: 200, step: 1, default: 50,
+    desc: "Kleine mm-Zahl = mehr im Bild, große mm-Zahl = näher rangezoomt.",
+    hintRanges: [
+      { max: 24, text: "Sehr weitwinklig — dramatisch, episch." },
+      { max: 35, text: "Weitwinklig — natürliche Übersicht." },
+      { max: 50, text: "Normalbereich — vielseitig." },
+      { max: 85, text: "Leichtes Tele — schmeichelhaft für Gesichter." },
+      { max: 135, text: "Portrait-Tele — starkes Bokeh." },
+      { max: 200, text: "Starkes Tele — sehr flacher Bildwinkel." }
+    ]
+  },
+  {
+    id: "aperture", label: "Blende", icon: "⭕", type: "select",
+    desc: "Kleine f-Zahl = unscharfer Hintergrund.",
+    options: ["f/1.4", "f/2.8", "f/5.6", "f/8", "f/16"],
+    hints: {
+      "f/1.4": "Extrem unscharfer Hintergrund.",
+      "f/2.8": "Beliebter Standard — schöner unscharfer Hintergrund.",
+      "f/5.6": "Ausgewogen — mehr ist scharf.",
+      "f/8": "Großer Schärfebereich, gut für Landschaften.",
+      "f/16": "Fast alles im Bild ist scharf."
+    }
+  },
+  {
+    id: "shotType", label: "Einstellungsgröße", icon: "🖼️", type: "select",
+    desc: "Wie nah die Kamera am Motiv ist.",
+    options: ["Close-up", "Medium Shot", "Wide Shot", "Extreme Wide Shot"],
+    hints: {
+      "Close-up": "Kopf/Gesicht füllt das Bild.",
+      "Medium Shot": "Person von der Hüfte aufwärts.",
+      "Wide Shot": "Ganze Person plus Umgebung.",
+      "Extreme Wide Shot": "Person klein, Umgebung dominiert."
+    }
+  },
+  {
+    id: "aspectRatio", label: "Seitenverhältnis", icon: "📐", type: "select",
+    desc: "Format je nach Plattform.",
+    options: ["1:1", "4:5", "16:9", "9:16", "21:9"],
+    hints: {
+      "1:1": "Quadratisch — klassisch für Feed-Posts.",
+      "4:5": "Hochformat — Instagram-Feed-Standard.",
+      "16:9": "Querformat — YouTube, Präsentationen.",
+      "9:16": "Hochformat — Reels, Stories, TikTok.",
+      "21:9": "Kino-Breitbild — sehr episch/weit."
+    }
+  },
+  {
+    id: "detail", label: "Detailgrad", icon: "🔍", type: "select",
+    desc: "Wie viel Bildqualität/Schärfe im Prompt eingefordert wird.",
+    options: ["High Detail", "Ultra Detailed 8K", "Raw / Grainy"],
+    hints: {
+      "High Detail": "Fordert scharfe, detailreiche Texturen.",
+      "Ultra Detailed 8K": "Maximale Schärfe und Detailtreue.",
+      "Raw / Grainy": "Bewusst roher, körniger Look."
+    }
+  },
+  {
+    id: "personCount", label: "Anzahl Personen", icon: "👥", type: "select",
+    desc: "Verhindert ungewollte zusätzliche Personen/Doppelgänger.",
+    options: ["1", "2", "3", "5+"],
+    hints: {
+      "1": "Nur die beschriebene Person, kein Doppelgänger.",
+      "2": "Genau zwei Personen.",
+      "3": "Genau drei Personen.",
+      "5+": "Gruppen-/Menschenmengen-Szene ohne exakte Zahl."
+    }
+  }
+];
+
+const VIDEO_CATEGORIES = [
+  {
+    id: "camera", label: "Kamera", icon: "🎥", type: "select",
+    desc: "Grundcharakter des Videos.",
+    options: ["ARRI / Kino-Kamera", "DSLR", "Handykamera", "GoPro", "Drohne"],
+    hints: {
+      "ARRI / Kino-Kamera": "Sehr filmisches, weiches Bild mit natürlichen Farben.",
+      "DSLR": "Alltäglicher, leicht 'heimvideo-artiger' Look.",
+      "Handykamera": "Scharf, hell, wirkt privat und authentisch.",
+      "GoPro": "Extremes Weitwinkel — typisch für Action/POV.",
+      "Drohne": "Fließende Luftaufnahme von oben oder schräg."
+    }
+  },
+  {
+    id: "lens", label: "Objektiv", icon: "🔘", type: "select",
+    desc: "Beeinflusst Schärfe, Verzerrung und Bokeh.",
+    options: ["Prime Lens", "Zoom Lens", "Anamorphic", "Weitwinkel", "Tele"],
+    hints: {
+      "Prime Lens": "Sehr scharf, oft mit schönem Bokeh.",
+      "Zoom Lens": "Vielseitig, minimal weniger scharf.",
+      "Anamorphic": "Breites Bildformat mit ovalen Lichtreflexen — Hollywood-Look.",
+      "Weitwinkel": "Erfasst mehr vom Bild, übertreibt Tiefe.",
+      "Tele": "Holt entfernte Motive heran, komprimiert Distanz."
+    }
+  },
+  {
+    id: "focalLength", label: "Brennweite", icon: "🎯", type: "range", unit: "mm", min: 14, max: 200, step: 1, default: 50,
+    desc: "Kleine mm-Zahl = mehr im Bild, große mm-Zahl = näher rangezoomt.",
+    hintRanges: [
+      { max: 24, text: "Sehr weitwinklig — dramatisch, episch." },
+      { max: 35, text: "Weitwinklig — natürliche Übersicht." },
+      { max: 50, text: "Normalbereich — vielseitig." },
+      { max: 85, text: "Leichtes Tele — schmeichelhaft für Gesichter." },
+      { max: 135, text: "Portrait-Tele — starkes Bokeh." },
+      { max: 200, text: "Starkes Tele — sehr flacher Bildwinkel." }
+    ]
+  },
+  {
+    id: "shotType", label: "Einstellungsgröße", icon: "🖼️", type: "select",
+    desc: "Wie nah die Kamera am Motiv ist.",
+    options: ["Close-up", "Medium Shot", "Wide Shot", "Over-the-Shoulder"],
+    hints: {
+      "Close-up": "Kopf/Gesicht füllt das Bild — zeigt Emotionen deutlich.",
+      "Medium Shot": "Person von der Hüfte aufwärts — Standard für Dialoge.",
+      "Wide Shot": "Ganze Person plus Umgebung sichtbar.",
+      "Over-the-Shoulder": "Blick über die Schulter einer Person — typisch für Gespräche."
+    }
+  },
+  {
+    id: "movement", label: "Kamerabewegung", icon: "🎬", type: "select",
+    desc: "Wie sich die Kamera während der Aufnahme bewegt.",
+    options: ["Static", "Pan", "Tilt", "Dolly-in", "Tracking Shot", "Handheld", "Drone Shot"],
+    hints: {
+      "Static": "Kamera steht still — ruhig, kontrolliert.",
+      "Pan": "Kamera schwenkt horizontal von einem festen Punkt.",
+      "Tilt": "Kamera schwenkt vertikal.",
+      "Dolly-in": "Kamera fährt näher ans Motiv — erzeugt Spannung.",
+      "Tracking Shot": "Kamera folgt dem Motiv mit.",
+      "Handheld": "Leicht wackelig, organisch — wirkt roh und dokumentarisch.",
+      "Drone Shot": "Fließende Luftbewegung von oben."
+    }
+  },
+  {
+    id: "duration", label: "Dauer", icon: "⏱️", type: "range", unit: "s", min: 0, max: 60, step: 1, default: 8,
+    desc: "Länge des Clips — beeinflusst, wie viele Beats sinnvoll passen.",
+    hintRanges: [
+      { max: 0, text: "Kein Zeit-Tag — für Standbilder." },
+      { max: 5, text: "Sehr kurzer Clip — ein einzelner Beat." },
+      { max: 15, text: "Kurzclip — ein klarer Handlungsbogen." },
+      { max: 30, text: "Mittellang — 2–3 klar getrennte Beats." },
+      { max: 60, text: "Lang — ggf. besser in einzelne Prompts pro Beat aufteilen." }
+    ]
+  },
+  {
+    id: "audio", label: "Audio", icon: "🔊", type: "select",
+    desc: "Was das Video-Modell an Ton erzeugen soll.",
+    options: ["Nur Umgebungsgeräusche", "Dialog", "Kein Ton"],
+    hints: {
+      "Nur Umgebungsgeräusche": "Nur Umgebungsgeräusche — Musik gehört in die Postproduktion.",
+      "Dialog": "Gesprochener Text/Dialog soll generiert werden.",
+      "Kein Ton": "Stummer Clip."
+    }
+  },
+  {
+    id: "continuity", label: "Kontinuitäts-Klausel", icon: "🔗", type: "toggle", toggleLabel: "Kontinuität zwischen Schnitten sicherstellen",
+    desc: "Verhindert, dass Charaktere/Requisiten zwischen Schnitten ihr Aussehen wechseln."
+  },
+  {
+    id: "personCount", label: "Anzahl Personen", icon: "👥", type: "select",
+    desc: "Verhindert ungewollte zusätzliche Personen/Doppelgänger.",
+    options: ["1", "2", "3", "5+"],
+    hints: {
+      "1": "Nur die beschriebene Person, kein Doppelgänger.",
+      "2": "Genau zwei Personen.",
+      "3": "Genau drei Personen.",
+      "5+": "Gruppen-/Menschenmengen-Szene ohne exakte Zahl."
+    }
+  }
+];
+
+// ---- Default-Werte pro Projekt ----
+function defaultWorkflow() {
+  return { genre: "", genreCustom: "", platform: "", platformCustom: "", length: "", lengthCustom: "", setting: "", settingCustom: "", mood: "", moodCustom: "", message: "", characters: "" };
+}
+function defaultVisual() {
+  return { scene: "", style: "", styleCustom: "", lighting: "", lightingCustom: "", look: "", lookCustom: "" };
+}
+function defaultBild() {
+  return { camera: "", cameraCustom: "", lens: "", lensCustom: "", focalLength: 50, aperture: "", apertureCustom: "", shotType: "", shotTypeCustom: "", aspectRatio: "", aspectRatioCustom: "", detail: "", detailCustom: "", personCount: "", personCountCustom: "" };
+}
+function defaultVideo() {
+  return { camera: "", cameraCustom: "", lens: "", lensCustom: "", focalLength: 50, shotType: "", shotTypeCustom: "", movement: "", movementCustom: "", duration: 8, audio: "", audioCustom: "", continuity: false, continuityCustom: "", personCount: "", personCountCustom: "" };
+}
+function defaultProject() {
+  return { workflow: defaultWorkflow(), visual: defaultVisual(), bild: defaultBild(), video: defaultVideo(), saved: { workflow: [], bild: [], video: [] } };
+}
+
+// ---- Projekt-Speicherung (localStorage) ----
+const STORAGE_KEY = "promptflow_projects_v1";
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { projects: {}, current: null };
+}
+function saveStore() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+function persist() {
+  store.projects[store.current] = currentProject;
+  saveStore();
+}
+
+let store = loadStore();
+if (!store.current || !store.projects[store.current]) {
+  const firstName = Object.keys(store.projects)[0];
+  if (firstName) { store.current = firstName; }
+  else { store.projects["Mein Projekt"] = defaultProject(); store.current = "Mein Projekt"; }
+}
+let currentProject = Object.assign(defaultProject(), store.projects[store.current], {
+  workflow: Object.assign(defaultWorkflow(), store.projects[store.current].workflow),
+  visual: Object.assign(defaultVisual(), store.projects[store.current].visual),
+  bild: Object.assign(defaultBild(), store.projects[store.current].bild),
+  video: Object.assign(defaultVideo(), store.projects[store.current].video),
+  saved: Object.assign({ workflow: [], bild: [], video: [] }, store.projects[store.current].saved)
+});
+store.projects[store.current] = currentProject;
+saveStore();
+
+// ---- Rendering ----
+function hintRangeText(cat, value) {
+  const bucket = cat.hintRanges.find(r => value <= r.max) || cat.hintRanges[cat.hintRanges.length - 1];
+  return bucket.text;
+}
+
+function appendCustomInput(card, cat, stateObj, onChange) {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "custom-input";
+  input.placeholder = "+ Eigene Ergänzung (optional)";
+  input.value = stateObj[cat.id + "Custom"] || "";
+  input.addEventListener("input", () => { stateObj[cat.id + "Custom"] = input.value.trim(); onChange(); });
+  card.appendChild(input);
+}
+
+function renderCategory(cat, stateObj, onChange) {
+  const card = document.createElement("div");
+  card.className = "tool-card" + (cat.full ? " full" : "");
+
+  const label = document.createElement("div");
+  label.className = "cat-label";
+  label.textContent = `${cat.icon} ${cat.label}`;
+  card.appendChild(label);
+
+  if (cat.desc) {
+    const desc = document.createElement("div");
+    desc.className = "cat-desc";
+    desc.textContent = cat.desc;
+    card.appendChild(desc);
+  }
+
+  if (cat.type === "text") {
+    const textarea = document.createElement("textarea");
+    textarea.className = "tool-textarea";
+    textarea.placeholder = cat.placeholder || "";
+    textarea.value = stateObj[cat.id] || "";
+    textarea.addEventListener("input", () => { stateObj[cat.id] = textarea.value.trim(); onChange(); });
+    card.appendChild(textarea);
+    return card;
+  }
+
+  if (cat.type === "toggle") {
+    const row = document.createElement("label");
+    row.className = "toggle-row";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!stateObj[cat.id];
+    cb.addEventListener("change", () => { stateObj[cat.id] = cb.checked; onChange(); });
+    row.appendChild(cb);
+    row.appendChild(document.createTextNode(cat.toggleLabel || "Aktivieren"));
+    card.appendChild(row);
+    appendCustomInput(card, cat, stateObj, onChange);
+    return card;
+  }
+
+  const hint = document.createElement("div");
+  hint.className = "tool-hint";
+
+  if (cat.type === "select") {
+    const pills = document.createElement("div");
+    pills.className = "tool-pills";
+    const showHint = (opt) => { hint.textContent = (cat.hints && cat.hints[opt]) || ""; };
+    cat.options.forEach(opt => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "tool-pill" + (opt === stateObj[cat.id] ? " active" : "");
+      pill.textContent = opt;
+      pill.addEventListener("click", () => {
+        stateObj[cat.id] = (stateObj[cat.id] === opt) ? "" : opt;
+        pills.querySelectorAll(".tool-pill").forEach(p => p.classList.remove("active"));
+        if (stateObj[cat.id] === opt) pill.classList.add("active");
+        showHint(stateObj[cat.id] || opt);
+        onChange();
+      });
+      pill.addEventListener("mouseenter", () => showHint(opt));
+      pill.addEventListener("mouseleave", () => showHint(stateObj[cat.id]));
+      pills.appendChild(pill);
+    });
+    card.appendChild(pills);
+    showHint(stateObj[cat.id]);
+    card.appendChild(hint);
+    appendCustomInput(card, cat, stateObj, onChange);
+    return card;
+  }
+
+  if (cat.type === "range") {
+    const row = document.createElement("div");
+    row.className = "tool-slider-value";
+    row.innerHTML = `${stateObj[cat.id]}<span>${cat.unit}</span>`;
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.className = "tool-range";
+    slider.min = cat.min; slider.max = cat.max; slider.step = cat.step; slider.value = stateObj[cat.id];
+    slider.addEventListener("input", () => {
+      stateObj[cat.id] = Number(slider.value);
+      row.innerHTML = `${stateObj[cat.id]}<span>${cat.unit}</span>`;
+      hint.textContent = hintRangeText(cat, stateObj[cat.id]);
+      onChange();
+    });
+    card.appendChild(row);
+    card.appendChild(slider);
+    hint.textContent = hintRangeText(cat, stateObj[cat.id]);
+    card.appendChild(hint);
+    return card;
+  }
+
+  return card;
+}
+
+function renderGrid(containerId, categories, stateObj, onChange) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = "";
+  categories.forEach(cat => grid.appendChild(renderCategory(cat, stateObj, onChange)));
+}
+
+// ---- Prompt-Erzeugung ----
+function fieldClause(value, textMap, custom) {
+  let clause = value && textMap[value] ? textMap[value] : "";
+  if (custom) clause = clause ? clause + ", " + custom : custom;
+  return clause;
+}
+function cap(text) { return text ? text.charAt(0).toUpperCase() + text.slice(1) : text; }
+
+function buildWorkflowContextClause() {
+  const wf = currentProject.workflow;
+  const bits = [];
+  if (wf.genre) bits.push(wf.genre + (wf.genreCustom ? ` (${wf.genreCustom})` : ""));
+  if (wf.platform) bits.push("für " + wf.platform);
+  if (wf.mood) bits.push("Stimmung: " + wf.mood);
+  if (wf.setting) bits.push("Setting: " + wf.setting);
+  if (!bits.length) return "";
+  return "Kontext: " + bits.join(", ") + ".";
+}
+
+function updateWorkflowPrompt() {
+  const wf = currentProject.workflow;
+  const lines = [];
+  const row = (label, val, custom) => { if (val || custom) lines.push(`${label}: ${val}${custom ? " (" + custom + ")" : ""}`); };
+  row("Genre", wf.genre, wf.genreCustom);
+  row("Plattform", wf.platform, wf.platformCustom);
+  row("Länge", wf.length, wf.lengthCustom);
+  row("Setting", wf.setting, wf.settingCustom);
+  row("Stimmung", wf.mood, wf.moodCustom);
+  if (wf.message) lines.push("Kernbotschaft: " + wf.message);
+  if (wf.characters) lines.push("Charaktere: " + wf.characters);
+
+  const text = lines.join("\n");
+  document.getElementById("workflowPromptText").textContent = text || "Wähle Bausteine oder schreib etwas Eigenes, um ein Konzept zu erzeugen …";
+}
+
+function updateBildPrompt() {
+  const v = currentProject.visual, b = currentProject.bild;
+  const parts = [];
+  const ctx = buildWorkflowContextClause(); if (ctx) parts.push(ctx);
+  if (b.personCount) parts.push(cap(fieldClause(b.personCount, PERSON_TEXT, b.personCountCustom)) + ".");
+  if (v.scene) parts.push(v.scene.replace(/[.]+$/, "") + ".");
+  const styleClause = fieldClause(v.style, STYLE_TEXT, v.styleCustom); if (styleClause) parts.push(cap(styleClause) + ".");
+
+  const camClause = fieldClause(b.camera, BILD_CAMERA_TEXT, b.cameraCustom);
+  const lensClause = fieldClause(b.lens, BILD_LENS_TEXT, b.lensCustom);
+  const camBits = [];
+  if (camClause) camBits.push(camClause);
+  if (lensClause) camBits.push(lensClause);
+  camBits.push(`${b.focalLength}mm Brennweite`);
+  const apertureClause = fieldClause(b.aperture, APERTURE_TEXT, b.apertureCustom);
+  if (apertureClause) camBits.push(apertureClause);
+  parts.push(cap(camBits.join(", ")) + ".");
+
+  const shotClause = fieldClause(b.shotType, SHOT_TEXT, b.shotTypeCustom); if (shotClause) parts.push(cap(shotClause) + ".");
+  const lightClause = fieldClause(v.lighting, LIGHT_TEXT, v.lightingCustom); if (lightClause) parts.push(cap(lightClause) + ".");
+  const lookClause = fieldClause(v.look, LOOK_TEXT, v.lookCustom); if (lookClause) parts.push(cap(lookClause) + ".");
+  if (b.aspectRatio) parts.push(`Seitenverhältnis ${b.aspectRatio}${b.aspectRatioCustom ? ", " + b.aspectRatioCustom : ""}.`);
+  const detailClause = fieldClause(b.detail, DETAIL_TEXT, b.detailCustom); if (detailClause) parts.push(cap(detailClause) + ".");
+
+  const text = parts.filter(Boolean).join(" ").trim();
+  document.getElementById("bildPromptText").textContent = text || "Wähle Bausteine oder schreib etwas Eigenes, um einen Prompt zu erzeugen …";
+}
+
+function updateVideoPrompt() {
+  const v = currentProject.visual, vd = currentProject.video;
+  const parts = [];
+  const ctx = buildWorkflowContextClause(); if (ctx) parts.push(ctx);
+  if (vd.personCount) parts.push(cap(fieldClause(vd.personCount, PERSON_TEXT, vd.personCountCustom)) + ".");
+  if (v.scene) parts.push(v.scene.replace(/[.]+$/, "") + ".");
+  const styleClause = fieldClause(v.style, STYLE_TEXT, v.styleCustom); if (styleClause) parts.push(cap(styleClause) + ".");
+
+  const camClause = fieldClause(vd.camera, VIDEO_CAMERA_TEXT, vd.cameraCustom);
+  const lensClause = fieldClause(vd.lens, VIDEO_LENS_TEXT, vd.lensCustom);
+  const camBits = [];
+  if (camClause) camBits.push(camClause);
+  if (lensClause) camBits.push(lensClause);
+  camBits.push(`${vd.focalLength}mm Brennweite`);
+  parts.push(cap(camBits.join(", ")) + ".");
+
+  const shotClause = fieldClause(vd.shotType, SHOT_TEXT, vd.shotTypeCustom); if (shotClause) parts.push(cap(shotClause) + ".");
+  const moveClause = fieldClause(vd.movement, MOVEMENT_TEXT, vd.movementCustom); if (moveClause) parts.push(cap(moveClause) + ".");
+  const lightClause = fieldClause(v.lighting, LIGHT_TEXT, v.lightingCustom); if (lightClause) parts.push(cap(lightClause) + ".");
+  const lookClause = fieldClause(v.look, LOOK_TEXT, v.lookCustom); if (lookClause) parts.push(cap(lookClause) + ".");
+  if (vd.duration) parts.push(`Dauer ${vd.duration} Sekunden.`);
+  const audioClause = fieldClause(vd.audio, AUDIO_TEXT, vd.audioCustom); if (audioClause) parts.push(cap(audioClause) + ".");
+  if (vd.continuity) parts.push(CONTINUITY_TEXT + (vd.continuityCustom ? " " + vd.continuityCustom : ""));
+
+  const text = parts.filter(Boolean).join(" ").trim();
+  document.getElementById("videoPromptText").textContent = text || "Wähle Bausteine oder schreib etwas Eigenes, um einen Prompt zu erzeugen …";
+}
+
+// ---- Gespeicherte Prompts ----
+function renderSavedList(kind) {
+  const container = document.getElementById(kind + "SavedList");
+  const arr = currentProject.saved[kind] || [];
+  container.innerHTML = "";
+  if (!arr.length) {
+    container.innerHTML = '<div class="saved-empty">Noch keine gespeicherten Prompts.</div>';
+    return;
+  }
+  arr.slice().reverse().forEach(item => {
+    const realIndex = arr.indexOf(item);
+    const row = document.createElement("div");
+    row.className = "saved-item";
+    const txt = document.createElement("div");
+    txt.className = "saved-text";
+    txt.textContent = item.text.length > 220 ? item.text.slice(0, 220) + "…" : item.text;
+    const actions = document.createElement("div");
+    actions.className = "saved-actions";
+    const copyBtn = document.createElement("button");
+    copyBtn.textContent = "Kopieren";
+    copyBtn.addEventListener("click", () => navigator.clipboard.writeText(item.text));
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "Löschen";
+    delBtn.addEventListener("click", () => { arr.splice(realIndex, 1); persist(); renderSavedList(kind); });
+    actions.appendChild(copyBtn);
+    actions.appendChild(delBtn);
+    row.appendChild(txt);
+    row.appendChild(actions);
+    container.appendChild(row);
+  });
+}
+
+// ---- Change-Handler ----
+function onWorkflowChange() { persist(); updateWorkflowPrompt(); updateBildPrompt(); updateVideoPrompt(); }
+function onVisualChange() { persist(); updateBildPrompt(); updateVideoPrompt(); }
+function onBildChange() { persist(); updateBildPrompt(); }
+function onVideoChange() { persist(); updateVideoPrompt(); }
+
+// ---- Projekt-UI ----
+function refreshProjectUI() {
+  const select = document.getElementById("projectSelect");
+  select.innerHTML = "";
+  Object.keys(store.projects).forEach(name => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = name;
+    if (name === store.current) opt.selected = true;
+    select.appendChild(opt);
+  });
+  document.getElementById("projectNameInput").value = store.current;
+}
+
+function renderAll() {
+  renderGrid("workflowGrid", WORKFLOW_CATEGORIES, currentProject.workflow, onWorkflowChange);
+  renderGrid("visualGrid", VISUAL_CATEGORIES, currentProject.visual, onVisualChange);
+  renderGrid("bildGrid", BILD_CATEGORIES, currentProject.bild, onBildChange);
+  renderGrid("videoGrid", VIDEO_CATEGORIES, currentProject.video, onVideoChange);
+  updateWorkflowPrompt();
+  updateBildPrompt();
+  updateVideoPrompt();
+  renderSavedList("workflow");
+  renderSavedList("bild");
+  renderSavedList("video");
+  refreshProjectUI();
+}
+
+function switchToProject(name) {
+  store.current = name;
+  currentProject = store.projects[name];
+  saveStore();
+  renderAll();
+}
+
+document.getElementById("projectSelect").addEventListener("change", (e) => switchToProject(e.target.value));
+
+document.getElementById("projectNameInput").addEventListener("change", (e) => {
+  const newName = e.target.value.trim();
+  if (!newName || newName === store.current) { e.target.value = store.current; return; }
+  if (store.projects[newName]) { alert("Ein Projekt mit diesem Namen existiert bereits."); e.target.value = store.current; return; }
+  store.projects[newName] = currentProject;
+  delete store.projects[store.current];
+  store.current = newName;
+  saveStore();
+  refreshProjectUI();
+});
+
+document.getElementById("projectNewBtn").addEventListener("click", () => {
+  let base = "Neues Projekt", n = 1, name = base;
+  while (store.projects[name]) { n++; name = base + " " + n; }
+  store.projects[name] = defaultProject();
+  saveStore();
+  switchToProject(name);
+});
+
+document.getElementById("projectDeleteBtn").addEventListener("click", () => {
+  const names = Object.keys(store.projects);
+  if (names.length <= 1) { alert("Es muss mindestens ein Projekt geben."); return; }
+  delete store.projects[store.current];
+  saveStore();
+  switchToProject(Object.keys(store.projects)[0]);
+});
+
+document.getElementById("projectExportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ name: store.current, data: currentProject }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${store.current.replace(/[^a-z0-9\-_]+/gi, "_")}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("projectImportInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const importedData = parsed.data || parsed;
+      const importedName = parsed.name || file.name.replace(/\.json$/i, "") || "Importiert";
+      let name = importedName, n = 1;
+      while (store.projects[name]) { n++; name = importedName + " " + n; }
+      store.projects[name] = Object.assign(defaultProject(), importedData, {
+        workflow: Object.assign(defaultWorkflow(), importedData.workflow),
+        visual: Object.assign(defaultVisual(), importedData.visual),
+        bild: Object.assign(defaultBild(), importedData.bild),
+        video: Object.assign(defaultVideo(), importedData.video),
+        saved: Object.assign({ workflow: [], bild: [], video: [] }, importedData.saved)
+      });
+      saveStore();
+      switchToProject(name);
+    } catch (err) {
+      alert("Import fehlgeschlagen: Datei ist kein gültiges JSON.");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+document.getElementById("toolReset").addEventListener("click", () => {
+  currentProject.workflow = defaultWorkflow();
+  currentProject.visual = defaultVisual();
+  currentProject.bild = defaultBild();
+  currentProject.video = defaultVideo();
+  persist();
+  renderAll();
+});
+
+// ---- Speichern-Buttons ----
+document.querySelectorAll(".tool-save-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const kind = btn.dataset.save;
+    const text = document.getElementById(kind + "PromptText").textContent;
+    if (!text || text.startsWith("Wähle Bausteine")) return;
+    currentProject.saved[kind].push({ text, ts: Date.now() });
+    persist();
+    renderSavedList(kind);
+    const original = btn.textContent;
+    btn.textContent = "Gespeichert!";
+    btn.classList.add("saved");
+    setTimeout(() => { btn.textContent = original; btn.classList.remove("saved"); }, 1200);
+  });
+});
+
+// ---- Kopieren-Buttons ----
+document.querySelectorAll(".tool-copy-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const text = document.getElementById(btn.dataset.copy).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.textContent;
+      btn.textContent = "Kopiert!";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = original; btn.classList.remove("copied"); }, 1500);
+    });
+  });
+});
+
+// ---- Tabs (inkl. Umhängen des Visual-Panels) ----
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tool-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    const tab = btn.dataset.tab;
+    document.querySelector(`.tool-panel[data-panel="${tab}"]`).classList.add("active");
+    const visualPanel = document.getElementById("visualPanel");
+    if (tab === "bild") document.getElementById("bildVisualSlot").appendChild(visualPanel);
+    if (tab === "video") document.getElementById("videoVisualSlot").appendChild(visualPanel);
+  });
+});
+
+renderAll();
+</script>
+</body>
+</html>
