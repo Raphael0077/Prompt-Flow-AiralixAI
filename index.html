@@ -567,6 +567,143 @@
     margin-top: 24px;
   }
 
+  /* ASSET-BIBLIOTHEK */
+  .asset-panel {
+    background: var(--white);
+    border: 1px solid #e2e6ef;
+    border-radius: 20px;
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+  .asset-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .asset-panel-head .panel-title { margin-bottom: 0; }
+  .asset-style-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--gray);
+    cursor: pointer;
+    user-select: none;
+  }
+  .asset-style-toggle input { width: 16px; height: 16px; accent-color: var(--blue-600); }
+  .asset-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .asset-filter-chip {
+    background: var(--blue-100);
+    color: var(--blue-700);
+    border: 1px solid transparent;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .asset-filter-chip.active { background: var(--blue-600); color: var(--white); }
+  .asset-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .asset-card {
+    background: var(--blue-50);
+    border: 1px solid #e2e6ef;
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .asset-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .asset-card-name { display: flex; align-items: center; gap: 8px; }
+  .asset-card-name .name { font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+  .asset-card-name .tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.75rem; color: var(--blue-700); background: var(--blue-100); padding: 2px 8px; border-radius: 6px; }
+  .asset-card-actions { display: flex; gap: 6px; }
+  .asset-card-actions button { background: none; border: 1px solid #e2e6ef; color: var(--gray); font-size: 0.72rem; padding: 4px 9px; border-radius: 7px; cursor: pointer; }
+  .asset-card-actions button:hover { background: var(--blue-100); color: var(--blue-700); }
+  .asset-card-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+  .asset-card.inactive { opacity: 0.55; }
+  .asset-empty { font-size: 0.82rem; color: var(--gray); text-align: center; padding: 10px 0; }
+  .asset-form {
+    background: var(--blue-50);
+    border: 1px dashed #cdd7ef;
+    border-radius: 14px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    align-items: end;
+  }
+  .asset-form label { font-size: 0.7rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.03em; display: block; margin-bottom: 4px; }
+  .asset-form input[type="text"], .asset-form select, .asset-form textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.82rem;
+    border: 1px solid #e2e6ef;
+    border-radius: 8px;
+    padding: 7px 10px;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .asset-form textarea { grid-column: 1 / -1; min-height: 50px; resize: vertical; }
+  .asset-form .asset-form-actions { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; }
+
+  /* @-MENTION AUTOCOMPLETE */
+  .mention-dropdown {
+    position: absolute;
+    z-index: 60;
+    background: var(--white);
+    border: 1px solid #e2e6ef;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(16,22,43,0.18);
+    padding: 6px;
+    max-width: 280px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .mention-item { padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+  .mention-item:hover, .mention-item.active { background: var(--blue-100); }
+  .mention-item .name { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+  .mention-item .tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.7rem; color: var(--blue-700); margin-left: 6px; }
+  .mention-item .desc { font-size: 0.72rem; color: var(--gray); margin-top: 2px; }
+  .mention-empty { padding: 8px 10px; font-size: 0.78rem; color: var(--gray); }
+
+  /* WARNUNGEN */
+  .tool-warning {
+    display: none;
+    background: rgba(250, 199, 117, 0.16);
+    color: #ad7614;
+    border: 1px solid rgba(250,199,117,0.4);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    margin-bottom: 12px;
+  }
+
+  /* REFERENZBILD-TIPP */
+  .ref-tip {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--blue-100);
+    color: var(--blue-700);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    margin-bottom: 16px;
+  }
+  .ref-tip button { white-space: nowrap; }
+
+  /* POSE-VARIANTEN */
+  .pose-variants { display: none; margin-top: 14px; flex-direction: column; gap: 10px; }
+  .pose-variant { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px; }
+  .pose-variant-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #7fa1ff; margin-bottom: 4px; }
+  .pose-variant-text { font-size: 0.82rem; color: #e8f0fe; line-height: 1.5; white-space: pre-wrap; }
+
+  /* MASTER-FORMAT */
+  .master-format { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .master-format select { font-family: inherit; font-size: 0.85rem; border: 1px solid #e2e6ef; border-radius: 8px; padding: 8px 12px; background: var(--blue-50); color: var(--ink); }
+
   @media (max-width: 860px) {
     .benefits { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
@@ -719,6 +856,15 @@
         <button class="pb-btn" id="projectExportBtn">Exportieren</button>
         <label class="pb-btn" for="projectImportInput" style="cursor:pointer;">Importieren</label>
         <input type="file" id="projectImportInput" accept="application/json" style="display:none;">
+        <span class="pb-label">Master-Format</span>
+        <select id="masterAspectSelect">
+          <option value="">Kein Master</option>
+          <option value="1:1">1:1</option>
+          <option value="4:5">4:5</option>
+          <option value="16:9">16:9</option>
+          <option value="9:16">9:16</option>
+          <option value="21:9">21:9</option>
+        </select>
       </div>
 
       <div class="tabs">
@@ -749,6 +895,23 @@
             <div class="tool-grid" id="visualGrid"></div>
           </div>
         </div>
+        <div id="bildAssetSlot">
+          <div class="asset-panel" id="assetPanel">
+            <div class="asset-panel-head">
+              <div class="panel-title">📚 Asset-Bibliothek — gilt für Bild UND Video</div>
+              <label class="asset-style-toggle">
+                <input type="checkbox" id="stylePrefixToggle">Style-Prefix anhängen
+              </label>
+            </div>
+            <div class="asset-filters" id="assetFilters"></div>
+            <div class="asset-list" id="assetList"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="pb-btn" id="assetAddBtn" type="button">+ Neues Asset</button>
+              <button class="pb-btn" id="assetResyncBtn" type="button">Prompts mit aktueller Asset-Version neu füllen</button>
+            </div>
+            <div class="asset-form" id="assetForm" style="display:none; margin-top:12px;"></div>
+          </div>
+        </div>
         <div class="tool-grid" id="bildGrid"></div>
         <div class="tool-output">
           <div class="tool-output-header">
@@ -758,6 +921,7 @@
               <button class="tool-copy-btn" data-copy="bildPromptText">Kopieren</button>
             </div>
           </div>
+          <div class="tool-warning" id="bildWarning"></div>
           <div class="tool-output-text" id="bildPromptText"></div>
           <div class="saved-list" id="bildSavedList"></div>
         </div>
@@ -765,6 +929,11 @@
 
       <div class="tool-panel" data-panel="video">
         <div id="videoVisualSlot"></div>
+        <div id="videoAssetSlot"></div>
+        <div class="ref-tip" id="videoRefTip">
+          💡 Für echte Körperbewegung im Bild-zu-Video-Tool den <strong>Erster-und-letzter-Frame</strong>-Modus mit zwei Posen (Start/Ende) nutzen.
+          <button class="pb-btn" id="derivePosesBtn" type="button">Start-/Endpose ableiten</button>
+        </div>
         <div class="tool-grid" id="videoGrid"></div>
         <div class="tool-output">
           <div class="tool-output-header">
@@ -774,7 +943,9 @@
               <button class="tool-copy-btn" data-copy="videoPromptText">Kopieren</button>
             </div>
           </div>
+          <div class="tool-warning" id="videoWarning"></div>
           <div class="tool-output-text" id="videoPromptText"></div>
+          <div class="pose-variants" id="videoPoseVariants"></div>
           <div class="saved-list" id="videoSavedList"></div>
         </div>
       </div>
@@ -891,6 +1062,17 @@ const AUDIO_TEXT = {
   "Kein Ton": "ohne Ton"
 };
 const CONTINUITY_TEXT = "Kontinuität: Charaktere, Requisiten und Umgebung bleiben über alle Schnitte hinweg identisch, keine Veränderung der Identität.";
+const LENS_FOCAL_RANGES = {
+  "Weitwinkel": [14, 35],
+  "Normal": [40, 60],
+  "Tele": [70, 200]
+};
+const TRANSITION_TEXT = {
+  "Harter Schnitt": "endet mit einem harten Schnitt",
+  "Ausblende": "blendet sanft aus",
+  "Match-Cut": "endet mit einem Match-Cut in den nächsten Shot",
+  "Bewegung läuft weiter": "die Bewegung läuft nahtlos in den nächsten Shot weiter"
+};
 
 // ---- Kategorien-Konfiguration ----
 const WORKFLOW_CATEGORIES = [
@@ -1043,7 +1225,7 @@ const BILD_CATEGORIES = [
   },
   {
     id: "lens", label: "Objektiv", icon: "🔘", type: "select",
-    desc: "Beeinflusst Schärfe, Verzerrung und Bokeh.",
+    desc: "Beeinflusst Schärfe, Verzerrung und Bokeh — koppelt die Brennweite unten.",
     options: ["Weitwinkel", "Normal", "Tele", "Makro", "Fisheye"],
     hints: {
       "Weitwinkel": "Erfasst mehr vom Bild, übertreibt Tiefe.",
@@ -1051,11 +1233,16 @@ const BILD_CATEGORIES = [
       "Tele": "Holt entfernte Motive heran, komprimiert Distanz.",
       "Makro": "Für extreme Nahaufnahmen kleiner Details.",
       "Fisheye": "Extrem gewölbtes, verzerrtes Bild."
+    },
+    onSelect: (stateObj, val) => {
+      const r = LENS_FOCAL_RANGES[val];
+      if (r) stateObj.focalLength = Math.round((r[0] + r[1]) / 2);
     }
   },
   {
     id: "focalLength", label: "Brennweite", icon: "🎯", type: "range", unit: "mm", min: 14, max: 200, step: 1, default: 50,
     desc: "Kleine mm-Zahl = mehr im Bild, große mm-Zahl = näher rangezoomt.",
+    coupledLensField: "lens",
     hintRanges: [
       { max: 24, text: "Sehr weitwinklig — dramatisch, episch." },
       { max: 35, text: "Weitwinklig — natürliche Übersicht." },
@@ -1120,6 +1307,12 @@ const BILD_CATEGORIES = [
       "3": "Genau drei Personen.",
       "5+": "Gruppen-/Menschenmengen-Szene ohne exakte Zahl."
     }
+  },
+  {
+    id: "negative", label: "Ausschliessen (Negativ)", icon: "🚫", type: "suggest", full: true,
+    placeholder: "z.B. keine zusätzliche Person, keine Wasserzeichen …",
+    desc: "Was NICHT im Bild sein soll. Chip anklicken zum Ergänzen oder frei reinschreiben.",
+    suggestions: ["keine Untertitel", "keine zusätzliche Person", "kein Text", "keine Wasserzeichen", "keine deformierten Hände"]
   }
 ];
 
@@ -1138,7 +1331,7 @@ const VIDEO_CATEGORIES = [
   },
   {
     id: "lens", label: "Objektiv", icon: "🔘", type: "select",
-    desc: "Beeinflusst Schärfe, Verzerrung und Bokeh.",
+    desc: "Beeinflusst Schärfe, Verzerrung und Bokeh — koppelt die Brennweite unten.",
     options: ["Prime Lens", "Zoom Lens", "Anamorphic", "Weitwinkel", "Tele"],
     hints: {
       "Prime Lens": "Sehr scharf, oft mit schönem Bokeh.",
@@ -1146,11 +1339,16 @@ const VIDEO_CATEGORIES = [
       "Anamorphic": "Breites Bildformat mit ovalen Lichtreflexen — Hollywood-Look.",
       "Weitwinkel": "Erfasst mehr vom Bild, übertreibt Tiefe.",
       "Tele": "Holt entfernte Motive heran, komprimiert Distanz."
+    },
+    onSelect: (stateObj, val) => {
+      const r = LENS_FOCAL_RANGES[val];
+      if (r) stateObj.focalLength = Math.round((r[0] + r[1]) / 2);
     }
   },
   {
     id: "focalLength", label: "Brennweite", icon: "🎯", type: "range", unit: "mm", min: 14, max: 200, step: 1, default: 50,
     desc: "Kleine mm-Zahl = mehr im Bild, große mm-Zahl = näher rangezoomt.",
+    coupledLensField: "lens",
     hintRanges: [
       { max: 24, text: "Sehr weitwinklig — dramatisch, episch." },
       { max: 35, text: "Weitwinklig — natürliche Übersicht." },
@@ -1186,6 +1384,28 @@ const VIDEO_CATEGORIES = [
     }
   },
   {
+    id: "action", label: "Aktion / Handlung", icon: "🏃", type: "suggest", full: true,
+    placeholder: "z.B. geht nach vorne, dreht den Kopf, hebt die Hand …",
+    desc: "Was die Figur im Bild aktiv tut — ohne das wirken KI-Videos oft eingefroren.",
+    suggestions: ["geht nach vorne", "dreht den Kopf", "hebt die Hand", "lacht", "schaut sich um"]
+  },
+  {
+    id: "secondaryMotion", label: "Sekundärbewegung / Wind", icon: "🍃", type: "suggest", full: true,
+    placeholder: "z.B. Haar weht leicht im Wind …",
+    desc: "Kleine Bewegungen an Haar, Kleidung oder Umgebung, die die Szene lebendig machen.",
+    suggestions: ["Haar/Kleidung im Winde wehen", "leichter Wind", "starke Böe", "Stoff/Blätter bewegen sich"]
+  },
+  {
+    id: "motionIntensity", label: "Bewegungsintensität", icon: "📶", type: "select",
+    desc: "Wie stark Aktion und Sekundärbewegung ausfallen sollen.",
+    options: ["niedrig", "mittel", "hoch"],
+    hints: {
+      "niedrig": "Sehr subtile, kaum wahrnehmbare Bewegung.",
+      "mittel": "Deutlich sichtbare, aber kontrollierte Bewegung.",
+      "hoch": "Starke, energiegeladene Bewegung."
+    }
+  },
+  {
     id: "duration", label: "Dauer", icon: "⏱️", type: "range", unit: "s", min: 0, max: 60, step: 1, default: 8,
     desc: "Länge des Clips — beeinflusst, wie viele Beats sinnvoll passen.",
     hintRanges: [
@@ -1211,6 +1431,35 @@ const VIDEO_CATEGORIES = [
     desc: "Verhindert, dass Charaktere/Requisiten zwischen Schnitten ihr Aussehen wechseln."
   },
   {
+    id: "aspectRatio", label: "Seitenverhältnis", icon: "📐", type: "select",
+    desc: "Format je nach Plattform — für plattform-/masterkonsistente Projekte.",
+    options: ["1:1", "4:5", "16:9", "9:16", "21:9"],
+    hints: {
+      "1:1": "Quadratisch — klassisch für Feed-Posts.",
+      "4:5": "Hochformat — Instagram-Feed-Standard.",
+      "16:9": "Querformat — YouTube, Präsentationen.",
+      "9:16": "Hochformat — Reels, Stories, TikTok.",
+      "21:9": "Kino-Breitbild — sehr episch/weit."
+    }
+  },
+  {
+    id: "transition", label: "Ende / Übergang", icon: "🔀", type: "select",
+    desc: "Wie der Shot endet und in den nächsten übergeht. Das Ergänzungsfeld dient als Match-Cut-Anker.",
+    options: ["Harter Schnitt", "Ausblende", "Match-Cut", "Bewegung läuft weiter"],
+    hints: {
+      "Harter Schnitt": "Direkter, unvermittelter Szenenwechsel.",
+      "Ausblende": "Sanftes Ausblenden zum nächsten Shot.",
+      "Match-Cut": "Schnitt folgt einer Form/Bewegung in den nächsten Shot — Anker unten eintragen.",
+      "Bewegung läuft weiter": "Die Bewegung setzt sich nahtlos im nächsten Shot fort."
+    }
+  },
+  {
+    id: "negative", label: "Ausschliessen (Negativ)", icon: "🚫", type: "suggest", full: true,
+    placeholder: "z.B. keine zusätzliche Person, keine Wasserzeichen …",
+    desc: "Was NICHT im Video sein soll. Chip anklicken zum Ergänzen oder frei reinschreiben.",
+    suggestions: ["keine Untertitel", "keine zusätzliche Person", "kein Text", "keine Wasserzeichen", "keine deformierten Hände"]
+  },
+  {
     id: "personCount", label: "Anzahl Personen", icon: "👥", type: "select",
     desc: "Verhindert ungewollte zusätzliche Personen/Doppelgänger.",
     options: ["1", "2", "3", "5+"],
@@ -1231,13 +1480,13 @@ function defaultVisual() {
   return { scene: "", style: "", styleCustom: "", lighting: "", lightingCustom: "", look: "", lookCustom: "" };
 }
 function defaultBild() {
-  return { camera: "", cameraCustom: "", lens: "", lensCustom: "", focalLength: 50, aperture: "", apertureCustom: "", shotType: "", shotTypeCustom: "", aspectRatio: "", aspectRatioCustom: "", detail: "", detailCustom: "", personCount: "", personCountCustom: "" };
+  return { camera: "", cameraCustom: "", lens: "", lensCustom: "", focalLength: 50, aperture: "", apertureCustom: "", shotType: "", shotTypeCustom: "", aspectRatio: "", aspectRatioCustom: "", detail: "", detailCustom: "", personCount: "", personCountCustom: "", negative: "" };
 }
 function defaultVideo() {
-  return { camera: "", cameraCustom: "", lens: "", lensCustom: "", focalLength: 50, shotType: "", shotTypeCustom: "", movement: "", movementCustom: "", duration: 8, audio: "", audioCustom: "", continuity: false, continuityCustom: "", personCount: "", personCountCustom: "" };
+  return { camera: "", cameraCustom: "", lens: "", lensCustom: "", focalLength: 50, shotType: "", shotTypeCustom: "", movement: "", movementCustom: "", duration: 8, audio: "", audioCustom: "", continuity: false, continuityCustom: "", personCount: "", personCountCustom: "", action: "", secondaryMotion: "", motionIntensity: "", negative: "", aspectRatio: "", aspectRatioCustom: "", transition: "", transitionCustom: "" };
 }
 function defaultProject() {
-  return { workflow: defaultWorkflow(), visual: defaultVisual(), bild: defaultBild(), video: defaultVideo(), saved: { workflow: [], bild: [], video: [] } };
+  return { workflow: defaultWorkflow(), visual: defaultVisual(), bild: defaultBild(), video: defaultVideo(), saved: { workflow: [], bild: [], video: [] }, assets: [], masterAspectRatio: "", stylePrefixEnabled: true };
 }
 
 // ---- Projekt-Speicherung (localStorage) ----
@@ -1280,14 +1529,27 @@ function hintRangeText(cat, value) {
   return bucket.text;
 }
 
+function couplingWarningText(cat, stateObj) {
+  if (!cat.coupledLensField) return "";
+  const lensVal = stateObj[cat.coupledLensField];
+  const r = lensVal && LENS_FOCAL_RANGES[lensVal];
+  if (!r) return "";
+  const val = stateObj[cat.id];
+  if (val < r[0] || val > r[1]) {
+    return ` ⚠ Passt evtl. nicht zu „${lensVal}" (empfohlen ${r[0]}–${r[1]}mm).`;
+  }
+  return "";
+}
+
 function appendCustomInput(card, cat, stateObj, onChange) {
   const input = document.createElement("input");
   input.type = "text";
   input.className = "custom-input";
   input.placeholder = "+ Eigene Ergänzung (optional)";
   input.value = stateObj[cat.id + "Custom"] || "";
-  input.addEventListener("input", () => { stateObj[cat.id + "Custom"] = input.value.trim(); onChange(); });
+  input.addEventListener("input", () => { stateObj[cat.id + "Custom"] = input.value.trim(); onChange(false); });
   card.appendChild(input);
+  attachMentionAutocomplete(input, () => onChange(false));
 }
 
 function renderCategory(cat, stateObj, onChange) {
@@ -1311,8 +1573,39 @@ function renderCategory(cat, stateObj, onChange) {
     textarea.className = "tool-textarea";
     textarea.placeholder = cat.placeholder || "";
     textarea.value = stateObj[cat.id] || "";
-    textarea.addEventListener("input", () => { stateObj[cat.id] = textarea.value.trim(); onChange(); });
+    textarea.addEventListener("input", () => { stateObj[cat.id] = textarea.value.trim(); onChange(false); });
     card.appendChild(textarea);
+    attachMentionAutocomplete(textarea, () => onChange(false));
+    return card;
+  }
+
+  if (cat.type === "suggest") {
+    const textarea = document.createElement("textarea");
+    textarea.className = "tool-textarea";
+    textarea.placeholder = cat.placeholder || "";
+    textarea.value = stateObj[cat.id] || "";
+    textarea.addEventListener("input", () => { stateObj[cat.id] = textarea.value.trim(); onChange(false); });
+    card.appendChild(textarea);
+    attachMentionAutocomplete(textarea, () => onChange(false));
+    if (cat.suggestions && cat.suggestions.length) {
+      const chips = document.createElement("div");
+      chips.className = "tool-pills";
+      chips.style.marginTop = "8px";
+      cat.suggestions.forEach(s => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "tool-pill";
+        chip.textContent = "+ " + s;
+        chip.addEventListener("click", () => {
+          const current = textarea.value.trim();
+          textarea.value = current ? current + ", " + s : s;
+          stateObj[cat.id] = textarea.value.trim();
+          onChange(false);
+        });
+        chips.appendChild(chip);
+      });
+      card.appendChild(chips);
+    }
     return card;
   }
 
@@ -1322,7 +1615,7 @@ function renderCategory(cat, stateObj, onChange) {
     const cb = document.createElement("input");
     cb.type = "checkbox";
     cb.checked = !!stateObj[cat.id];
-    cb.addEventListener("change", () => { stateObj[cat.id] = cb.checked; onChange(); });
+    cb.addEventListener("change", () => { stateObj[cat.id] = cb.checked; onChange(true); });
     row.appendChild(cb);
     row.appendChild(document.createTextNode(cat.toggleLabel || "Aktivieren"));
     card.appendChild(row);
@@ -1347,7 +1640,8 @@ function renderCategory(cat, stateObj, onChange) {
         pills.querySelectorAll(".tool-pill").forEach(p => p.classList.remove("active"));
         if (stateObj[cat.id] === opt) pill.classList.add("active");
         showHint(stateObj[cat.id] || opt);
-        onChange();
+        if (stateObj[cat.id] && cat.onSelect) cat.onSelect(stateObj, stateObj[cat.id]);
+        onChange(true);
       });
       pill.addEventListener("mouseenter", () => showHint(opt));
       pill.addEventListener("mouseleave", () => showHint(stateObj[cat.id]));
@@ -1371,12 +1665,12 @@ function renderCategory(cat, stateObj, onChange) {
     slider.addEventListener("input", () => {
       stateObj[cat.id] = Number(slider.value);
       row.innerHTML = `${stateObj[cat.id]}<span>${cat.unit}</span>`;
-      hint.textContent = hintRangeText(cat, stateObj[cat.id]);
-      onChange();
+      hint.textContent = hintRangeText(cat, stateObj[cat.id]) + couplingWarningText(cat, stateObj);
+      onChange(false);
     });
     card.appendChild(row);
     card.appendChild(slider);
-    hint.textContent = hintRangeText(cat, stateObj[cat.id]);
+    hint.textContent = hintRangeText(cat, stateObj[cat.id]) + couplingWarningText(cat, stateObj);
     card.appendChild(hint);
     return card;
   }
@@ -1407,6 +1701,38 @@ function buildWorkflowContextClause() {
   if (wf.setting) bits.push("Setting: " + wf.setting);
   if (!bits.length) return "";
   return "Kontext: " + bits.join(", ") + ".";
+}
+
+// ---- Assets & Style-Prefix ----
+function activeStyleAsset() {
+  return (currentProject.assets || []).find(a => a.type === "style" && a.active);
+}
+function appendStylePrefix(text) {
+  if (!currentProject.stylePrefixEnabled) return text;
+  const styleAsset = activeStyleAsset();
+  if (!styleAsset || !styleAsset.descriptor) return text;
+  return (text ? text + " " : "") + styleAsset.descriptor.trim();
+}
+function findUnresolvedTags(text) {
+  const found = [];
+  const re = /@([a-z0-9_-]+)/gi;
+  let m;
+  while ((m = re.exec(text))) {
+    const tag = "@" + m[1].toLowerCase();
+    const asset = (currentProject.assets || []).find(a => a.tag.toLowerCase() === tag);
+    if (asset && asset.descriptor) {
+      const windowText = text.slice(m.index, m.index + tag.length + asset.descriptor.length + 10).toLowerCase();
+      if (!windowText.includes(asset.descriptor.slice(0, 12).toLowerCase())) found.push(tag);
+    }
+  }
+  return [...new Set(found)];
+}
+function showWarning(elId, tags) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (!tags.length) { el.style.display = "none"; el.textContent = ""; return; }
+  el.style.display = "block";
+  el.textContent = `⚠ ${tags.join(", ")} ohne Deskriptor erwähnt – Konsistenz gefährdet.`;
 }
 
 function updateWorkflowPrompt() {
@@ -1448,9 +1774,13 @@ function updateBildPrompt() {
   const lookClause = fieldClause(v.look, LOOK_TEXT, v.lookCustom); if (lookClause) parts.push(cap(lookClause) + ".");
   if (b.aspectRatio) parts.push(`Seitenverhältnis ${b.aspectRatio}${b.aspectRatioCustom ? ", " + b.aspectRatioCustom : ""}.`);
   const detailClause = fieldClause(b.detail, DETAIL_TEXT, b.detailCustom); if (detailClause) parts.push(cap(detailClause) + ".");
+  if (b.negative) parts.push(`Nicht enthalten: ${b.negative}.`);
 
-  const text = parts.filter(Boolean).join(" ").trim();
-  document.getElementById("bildPromptText").textContent = text || "Wähle Bausteine oder schreib etwas Eigenes, um einen Prompt zu erzeugen …";
+  let text = parts.filter(Boolean).join(" ").trim();
+  const hadContent = !!text;
+  text = appendStylePrefix(text);
+  document.getElementById("bildPromptText").textContent = (hadContent || text) ? text : "Wähle Bausteine oder schreib etwas Eigenes, um einen Prompt zu erzeugen …";
+  showWarning("bildWarning", findUnresolvedTags(text));
 }
 
 function updateVideoPrompt() {
@@ -1471,14 +1801,62 @@ function updateVideoPrompt() {
 
   const shotClause = fieldClause(vd.shotType, SHOT_TEXT, vd.shotTypeCustom); if (shotClause) parts.push(cap(shotClause) + ".");
   const moveClause = fieldClause(vd.movement, MOVEMENT_TEXT, vd.movementCustom); if (moveClause) parts.push(cap(moveClause) + ".");
+
+  // Dämpfer-Logik: Ist eine Aktion/Figur gesetzt, aktive Formulierung statt "ruhig/langsam/still".
+  if (vd.action) {
+    let actionSentence = `Die Figur zeigt eine dynamische, natürliche Bewegung des Körpers: ${vd.action}`;
+    if (vd.motionIntensity) actionSentence += ` (Bewegungsintensität: ${vd.motionIntensity})`;
+    parts.push(actionSentence + ".");
+  } else if (vd.motionIntensity) {
+    parts.push(`Bewegungsintensität: ${vd.motionIntensity}.`);
+  }
+  if (vd.secondaryMotion) parts.push(`Sekundärbewegung: ${vd.secondaryMotion}.`);
+
   const lightClause = fieldClause(v.lighting, LIGHT_TEXT, v.lightingCustom); if (lightClause) parts.push(cap(lightClause) + ".");
   const lookClause = fieldClause(v.look, LOOK_TEXT, v.lookCustom); if (lookClause) parts.push(cap(lookClause) + ".");
+  if (vd.aspectRatio) parts.push(`Seitenverhältnis ${vd.aspectRatio}${vd.aspectRatioCustom ? ", " + vd.aspectRatioCustom : ""}.`);
   if (vd.duration) parts.push(`Dauer ${vd.duration} Sekunden.`);
   const audioClause = fieldClause(vd.audio, AUDIO_TEXT, vd.audioCustom); if (audioClause) parts.push(cap(audioClause) + ".");
   if (vd.continuity) parts.push(CONTINUITY_TEXT + (vd.continuityCustom ? " " + vd.continuityCustom : ""));
+  const transClause = fieldClause(vd.transition, TRANSITION_TEXT, vd.transitionCustom); if (transClause) parts.push(cap(transClause) + ".");
+  if (vd.negative) parts.push(`Nicht enthalten: ${vd.negative}.`);
 
-  const text = parts.filter(Boolean).join(" ").trim();
-  document.getElementById("videoPromptText").textContent = text || "Wähle Bausteine oder schreib etwas Eigenes, um einen Prompt zu erzeugen …";
+  let text = parts.filter(Boolean).join(" ").trim();
+  const hadContent = !!text;
+  text = appendStylePrefix(text);
+  document.getElementById("videoPromptText").textContent = (hadContent || text) ? text : "Wähle Bausteine oder schreib etwas Eigenes, um einen Prompt zu erzeugen …";
+  showWarning("videoWarning", findUnresolvedTags(text));
+
+  const refTip = document.getElementById("videoRefTip");
+  if (refTip) refTip.style.display = vd.action ? "flex" : "none";
+  if (!vd.action) {
+    const pv = document.getElementById("videoPoseVariants");
+    if (pv) { pv.style.display = "none"; pv.innerHTML = ""; }
+  }
+}
+
+function derivePoseVariants() {
+  const vd = currentProject.video;
+  if (!vd.action) return;
+  const base = document.getElementById("videoPromptText").textContent;
+  const startText = base.split(vd.action).join(`${vd.action} (Startpose — Bewegung noch nicht abgeschlossen)`);
+  const endText = base.split(vd.action).join(`${vd.action} (Endpose — Bewegung bereits abgeschlossen)`);
+  const container = document.getElementById("videoPoseVariants");
+  container.innerHTML = "";
+  container.style.display = "flex";
+  [["Startpose", startText], ["Endpose", endText]].forEach(([label, txt]) => {
+    const block = document.createElement("div");
+    block.className = "pose-variant";
+    const l = document.createElement("div");
+    l.className = "pose-variant-label";
+    l.textContent = label;
+    const t = document.createElement("div");
+    t.className = "pose-variant-text";
+    t.textContent = txt;
+    block.appendChild(l);
+    block.appendChild(t);
+    container.appendChild(block);
+  });
 }
 
 // ---- Gespeicherte Prompts ----
@@ -1514,10 +1892,280 @@ function renderSavedList(kind) {
 }
 
 // ---- Change-Handler ----
-function onWorkflowChange() { persist(); updateWorkflowPrompt(); updateBildPrompt(); updateVideoPrompt(); }
-function onVisualChange() { persist(); updateBildPrompt(); updateVideoPrompt(); }
-function onBildChange() { persist(); updateBildPrompt(); }
-function onVideoChange() { persist(); updateVideoPrompt(); }
+function onWorkflowChange(rerender) {
+  persist(); updateWorkflowPrompt(); updateBildPrompt(); updateVideoPrompt();
+  if (rerender) renderGrid("workflowGrid", WORKFLOW_CATEGORIES, currentProject.workflow, onWorkflowChange);
+}
+function onVisualChange(rerender) {
+  persist(); updateBildPrompt(); updateVideoPrompt();
+  if (rerender) renderGrid("visualGrid", VISUAL_CATEGORIES, currentProject.visual, onVisualChange);
+}
+function onBildChange(rerender) {
+  persist(); updateBildPrompt();
+  if (rerender) renderGrid("bildGrid", BILD_CATEGORIES, currentProject.bild, onBildChange);
+}
+function onVideoChange(rerender) {
+  persist(); updateVideoPrompt();
+  if (rerender) renderGrid("videoGrid", VIDEO_CATEGORIES, currentProject.video, onVideoChange);
+}
+
+// ---- @-Mention Autocomplete ----
+let mentionState = null;
+function closeMentionDropdown() {
+  const dd = document.getElementById("mentionDropdown");
+  if (dd) dd.remove();
+  mentionState = null;
+}
+function attachMentionAutocomplete(el, onInsert) {
+  el.addEventListener("input", () => {
+    const val = el.value;
+    const caret = el.selectionStart;
+    const before = val.slice(0, caret);
+    const match = before.match(/@([a-z0-9_-]*)$/i);
+    if (!match) { closeMentionDropdown(); return; }
+    const query = match[1].toLowerCase();
+    const assets = (currentProject.assets || []).filter(a =>
+      a.name.toLowerCase().includes(query) || a.tag.toLowerCase().includes("@" + query)
+    );
+    openMentionDropdown(el, match, assets, onInsert);
+  });
+  el.addEventListener("blur", () => setTimeout(closeMentionDropdown, 150));
+}
+function openMentionDropdown(el, match, assets, onInsert) {
+  closeMentionDropdown();
+  const dd = document.createElement("div");
+  dd.className = "mention-dropdown";
+  dd.id = "mentionDropdown";
+  if (!assets.length) {
+    dd.innerHTML = '<div class="mention-empty">Keine passenden Assets — @ + Tippen zum Filtern.</div>';
+  } else {
+    assets.forEach(a => {
+      const item = document.createElement("div");
+      item.className = "mention-item";
+      item.innerHTML = `<span class="name">${a.name}</span><span class="tag">${a.tag}</span><div class="desc">${(a.descriptor || "").slice(0, 60)}</div>`;
+      item.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        const val = el.value;
+        const caret = el.selectionStart;
+        const before = val.slice(0, caret).replace(/@([a-z0-9_-]*)$/i, "");
+        const after = val.slice(caret);
+        const insertion = `${a.tag} ${a.descriptor || ""}`.trim() + " ";
+        el.value = before + insertion + after;
+        const newCaret = (before + insertion).length;
+        el.focus();
+        el.setSelectionRange(newCaret, newCaret);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        closeMentionDropdown();
+      });
+      dd.appendChild(item);
+    });
+  }
+  const rect = el.getBoundingClientRect();
+  dd.style.left = (rect.left + window.scrollX) + "px";
+  dd.style.top = (rect.bottom + window.scrollY + 4) + "px";
+  dd.style.width = Math.min(rect.width, 280) + "px";
+  document.body.appendChild(dd);
+  mentionState = { el };
+}
+
+// ---- Asset-Bibliothek ----
+let assetFilter = "alle";
+const ASSET_TYPES = [
+  { id: "figur", label: "Figuren" },
+  { id: "ort", label: "Orte" },
+  { id: "objekt", label: "Objekte" },
+  { id: "style", label: "Style" }
+];
+function slugifyTag(name) {
+  return "@" + name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "").slice(0, 24) || "@asset";
+}
+function uid() { return "a" + Math.random().toString(36).slice(2, 10); }
+
+function renderAssetFilters() {
+  const el = document.getElementById("assetFilters");
+  if (!el) return;
+  el.innerHTML = "";
+  const makeChip = (id, label) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "asset-filter-chip" + (assetFilter === id ? " active" : "");
+    chip.textContent = label;
+    chip.addEventListener("click", () => { assetFilter = id; renderAssetPanel(); });
+    return chip;
+  };
+  el.appendChild(makeChip("alle", "Alle"));
+  ASSET_TYPES.forEach(t => el.appendChild(makeChip(t.id, t.label)));
+}
+
+function renderAssetList() {
+  const el = document.getElementById("assetList");
+  if (!el) return;
+  el.innerHTML = "";
+  const assets = (currentProject.assets || []).filter(a => assetFilter === "alle" || a.type === assetFilter);
+  if (!assets.length) {
+    el.innerHTML = '<div class="asset-empty">Noch keine Assets — leg Figuren, Orte, Objekte oder einen Style an.</div>';
+    return;
+  }
+  assets.forEach(a => {
+    const card = document.createElement("div");
+    card.className = "asset-card" + (a.active === false ? " inactive" : "");
+    const head = document.createElement("div");
+    head.className = "asset-card-head";
+    const nameWrap = document.createElement("div");
+    nameWrap.className = "asset-card-name";
+    nameWrap.innerHTML = `<span class="name">${a.name}</span><span class="tag">${a.tag}</span>`;
+    const actions = document.createElement("div");
+    actions.className = "asset-card-actions";
+    const insertBtn = document.createElement("button");
+    insertBtn.type = "button";
+    insertBtn.textContent = "+ Einfügen";
+    insertBtn.addEventListener("click", () => insertAssetIntoActiveField(a));
+    const activeBtn = document.createElement("button");
+    activeBtn.type = "button";
+    activeBtn.textContent = a.active === false ? "Aktivieren" : "Deaktivieren";
+    activeBtn.addEventListener("click", () => { a.active = !(a.active !== false); persist(); renderAssetPanel(); updateBildPrompt(); updateVideoPrompt(); });
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.textContent = "Bearbeiten";
+    editBtn.addEventListener("click", () => openAssetForm(a));
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.textContent = "Löschen";
+    delBtn.addEventListener("click", () => {
+      currentProject.assets = currentProject.assets.filter(x => x.id !== a.id);
+      persist(); renderAssetPanel(); updateBildPrompt(); updateVideoPrompt();
+    });
+    actions.appendChild(insertBtn);
+    actions.appendChild(activeBtn);
+    actions.appendChild(editBtn);
+    actions.appendChild(delBtn);
+    head.appendChild(nameWrap);
+    head.appendChild(actions);
+    const desc = document.createElement("div");
+    desc.className = "asset-card-desc";
+    desc.textContent = a.descriptor || "(kein Deskriptor)";
+    card.appendChild(head);
+    card.appendChild(desc);
+    el.appendChild(card);
+  });
+}
+
+function insertAssetIntoActiveField(asset) {
+  const activeTab = document.querySelector(".tool-panel.active");
+  const targetId = activeTab && activeTab.dataset.panel === "video" ? "video" : "bild";
+  const insertion = `${asset.tag} ${asset.descriptor || ""}`.trim();
+  currentProject.visual.scene = currentProject.visual.scene ? currentProject.visual.scene + ", " + insertion : insertion;
+  persist();
+  renderGrid("visualGrid", VISUAL_CATEGORIES, currentProject.visual, onVisualChange);
+  updateBildPrompt();
+  updateVideoPrompt();
+}
+
+function openAssetForm(asset) {
+  const form = document.getElementById("assetForm");
+  form.style.display = "grid";
+  form.innerHTML = "";
+  const isEdit = !!asset;
+  const draft = asset ? { ...asset } : { id: uid(), type: "figur", name: "", tag: "", descriptor: "", note: "", active: true };
+
+  const nameField = document.createElement("div");
+  nameField.innerHTML = '<label>Name</label>';
+  const nameInput = document.createElement("input");
+  nameInput.type = "text"; nameInput.value = draft.name;
+  nameInput.addEventListener("input", () => { draft.name = nameInput.value; if (!isEdit) { draft.tag = slugifyTag(draft.name); tagInput.value = draft.tag; } });
+  nameField.appendChild(nameInput);
+
+  const tagField = document.createElement("div");
+  tagField.innerHTML = '<label>@Tag</label>';
+  var tagInput = document.createElement("input");
+  tagInput.type = "text"; tagInput.value = draft.tag;
+  tagInput.addEventListener("input", () => { draft.tag = tagInput.value.startsWith("@") ? tagInput.value : "@" + tagInput.value; });
+  tagField.appendChild(tagInput);
+
+  const typeField = document.createElement("div");
+  typeField.innerHTML = '<label>Kategorie</label>';
+  const typeSelect = document.createElement("select");
+  ASSET_TYPES.forEach(t => {
+    const opt = document.createElement("option");
+    opt.value = t.id; opt.textContent = t.label;
+    if (draft.type === t.id) opt.selected = true;
+    typeSelect.appendChild(opt);
+  });
+  typeSelect.addEventListener("change", () => { draft.type = typeSelect.value; });
+  typeField.appendChild(typeSelect);
+
+  const descField = document.createElement("div");
+  descField.style.gridColumn = "1 / -1";
+  descField.innerHTML = '<label>Deskriptor</label>';
+  const descArea = document.createElement("textarea");
+  descArea.value = draft.descriptor;
+  descArea.addEventListener("input", () => { draft.descriptor = descArea.value; });
+  descField.appendChild(descArea);
+
+  const noteField = document.createElement("div");
+  noteField.style.gridColumn = "1 / -1";
+  noteField.innerHTML = '<label>Notiz (optional)</label>';
+  const noteInput = document.createElement("input");
+  noteInput.type = "text"; noteInput.value = draft.note || "";
+  noteInput.addEventListener("input", () => { draft.note = noteInput.value; });
+  noteField.appendChild(noteInput);
+
+  const actionsRow = document.createElement("div");
+  actionsRow.className = "asset-form-actions";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button"; cancelBtn.className = "pb-btn"; cancelBtn.textContent = "Abbrechen";
+  cancelBtn.addEventListener("click", () => { form.style.display = "none"; form.innerHTML = ""; });
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button"; saveBtn.className = "pb-btn"; saveBtn.textContent = "Speichern";
+  saveBtn.addEventListener("click", () => {
+    if (!draft.name.trim()) { alert("Bitte einen Namen angeben."); return; }
+    if (!draft.tag || draft.tag === "@") draft.tag = slugifyTag(draft.name);
+    if (!isEdit) currentProject.assets.push(draft);
+    else Object.assign(asset, draft);
+    persist();
+    form.style.display = "none";
+    form.innerHTML = "";
+    renderAssetPanel();
+    updateBildPrompt();
+    updateVideoPrompt();
+  });
+  actionsRow.appendChild(cancelBtn);
+  actionsRow.appendChild(saveBtn);
+
+  form.appendChild(nameField);
+  form.appendChild(tagField);
+  form.appendChild(typeField);
+  form.appendChild(descField);
+  form.appendChild(noteField);
+  form.appendChild(actionsRow);
+}
+
+function resyncAssetsIntoPrompts() {
+  const assets = currentProject.assets || [];
+  const applyTo = (obj, keys) => {
+    keys.forEach(k => {
+      if (typeof obj[k] !== "string" || !obj[k]) return;
+      assets.forEach(a => {
+        if (!a.tag || !a.descriptor) return;
+        const re = new RegExp(a.tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b[^@\\n]*", "gi");
+        obj[k] = obj[k].replace(re, `${a.tag} ${a.descriptor}`);
+      });
+    });
+  };
+  applyTo(currentProject.visual, ["scene"]);
+  applyTo(currentProject.workflow, ["message", "characters"]);
+  applyTo(currentProject.video, ["action", "secondaryMotion", "negative"]);
+  applyTo(currentProject.bild, ["negative"]);
+  persist();
+  renderAll();
+}
+
+function renderAssetPanel() {
+  renderAssetFilters();
+  renderAssetList();
+  const toggle = document.getElementById("stylePrefixToggle");
+  if (toggle) toggle.checked = !!currentProject.stylePrefixEnabled;
+}
 
 // ---- Projekt-UI ----
 function refreshProjectUI() {
@@ -1531,6 +2179,8 @@ function refreshProjectUI() {
     select.appendChild(opt);
   });
   document.getElementById("projectNameInput").value = store.current;
+  const masterSelect = document.getElementById("masterAspectSelect");
+  if (masterSelect) masterSelect.value = currentProject.masterAspectRatio || "";
 }
 
 function renderAll() {
@@ -1538,6 +2188,7 @@ function renderAll() {
   renderGrid("visualGrid", VISUAL_CATEGORIES, currentProject.visual, onVisualChange);
   renderGrid("bildGrid", BILD_CATEGORIES, currentProject.bild, onBildChange);
   renderGrid("videoGrid", VIDEO_CATEGORIES, currentProject.video, onVideoChange);
+  renderAssetPanel();
   updateWorkflowPrompt();
   updateBildPrompt();
   updateVideoPrompt();
@@ -1661,7 +2312,34 @@ document.querySelectorAll(".tool-copy-btn").forEach(btn => {
   });
 });
 
-// ---- Tabs (inkl. Umhängen des Visual-Panels) ----
+// ---- Asset-Bibliothek: Buttons ----
+document.getElementById("assetAddBtn").addEventListener("click", () => openAssetForm(null));
+document.getElementById("assetResyncBtn").addEventListener("click", resyncAssetsIntoPrompts);
+document.getElementById("stylePrefixToggle").addEventListener("change", (e) => {
+  currentProject.stylePrefixEnabled = e.target.checked;
+  persist();
+  updateBildPrompt();
+  updateVideoPrompt();
+});
+
+// ---- Master-Format ----
+document.getElementById("masterAspectSelect").addEventListener("change", (e) => {
+  currentProject.masterAspectRatio = e.target.value;
+  if (e.target.value) {
+    currentProject.bild.aspectRatio = e.target.value;
+    currentProject.video.aspectRatio = e.target.value;
+  }
+  persist();
+  renderGrid("bildGrid", BILD_CATEGORIES, currentProject.bild, onBildChange);
+  renderGrid("videoGrid", VIDEO_CATEGORIES, currentProject.video, onVideoChange);
+  updateBildPrompt();
+  updateVideoPrompt();
+});
+
+// ---- Start-/Endpose ----
+document.getElementById("derivePosesBtn").addEventListener("click", derivePoseVariants);
+
+// ---- Tabs (inkl. Umhängen von Visual- und Asset-Panel) ----
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1670,8 +2348,15 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     const tab = btn.dataset.tab;
     document.querySelector(`.tool-panel[data-panel="${tab}"]`).classList.add("active");
     const visualPanel = document.getElementById("visualPanel");
-    if (tab === "bild") document.getElementById("bildVisualSlot").appendChild(visualPanel);
-    if (tab === "video") document.getElementById("videoVisualSlot").appendChild(visualPanel);
+    const assetPanel = document.getElementById("assetPanel");
+    if (tab === "bild") {
+      document.getElementById("bildVisualSlot").appendChild(visualPanel);
+      document.getElementById("bildAssetSlot").appendChild(assetPanel);
+    }
+    if (tab === "video") {
+      document.getElementById("videoVisualSlot").appendChild(visualPanel);
+      document.getElementById("videoAssetSlot").appendChild(assetPanel);
+    }
   });
 });
 
